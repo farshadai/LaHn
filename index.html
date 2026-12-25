@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="لحن‌سنج" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>لحن‌سنج | تبدیل فارسی به انگلیسی طبیعی</title>
+  <!-- Optional non-blocking Google Fonts (clean system Persian/Latin fallbacks work offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" />
+  </noscript>
+  <style>
+    /* ============================================================
+       LahnSanj ToneBridge — 100% Standalone CSS (Zero CDN Needed)
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.86);
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #f8fafc;
+      --bg-drawer: #ffffff;
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-faint: #94a3b8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-xl: 0 20px 35px rgba(15, 23, 42, 0.16);
+      --indigo: #4f46e5;
+      --indigo-hover: #6366f1;
+      --toast-bg: #0f172a;
+      --toast-text: #f8fafc;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg: #070b14;
+      --bg-header: rgba(7, 11, 20, 0.86);
+      --bg-card: rgba(15, 23, 42, 0.82);
+      --bg-subtle: rgba(30, 41, 59, 0.65);
+      --bg-input: rgba(2, 6, 23, 0.72);
+      --bg-drawer: #0f172a;
+      --border: #1e293b;
+      --border-soft: rgba(30, 41, 59, 0.75);
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-xl: 0 22px 45px rgba(0, 0, 0, 0.6);
+      --toast-bg: #f8fafc;
+      --toast-text: #0f172a;
+    }
+
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      font-size: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    h1, h2, h3, p { margin: 0; }
+    svg { display: block; flex-shrink: 0; }
+
+    .font-en-text {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .pill-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+    @keyframes pulse { 50% { opacity: 0.5; } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .mic-listening { animation: micPulse 1.4s infinite; }
+    .drawer-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .shimmer {
+      background: linear-gradient(90deg, rgba(148,163,184,0.08) 25%, rgba(148,163,184,0.2) 50%, rgba(148,163,184,0.08) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    /* Ambient glow */
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-0\.5 { top: 0.125rem; }
+    .top-1 { top: 0.25rem; }
+    .top-3 { top: 0.75rem; }
+    .top-1\/2 { top: 50%; }
+    .top-1\/3 { top: 33.333%; }
+    .-top-40 { top: -10rem; }
+    .-top-1\.5 { top: -0.375rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .left-0 { left: 0; }
+    .left-2\.5 { left: 0.625rem; }
+    .left-3 { left: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .-left-1\.5 { left: -0.375rem; }
+    .-left-32 { left: -8rem; }
+    .right-0\.5 { right: 0.125rem; }
+    .right-1 { right: 0.25rem; }
+    .-right-40 { right: -10rem; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+    .-z-10 { z-index: -10; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .select-none { user-select: none; }
+    .select-all { user-select: all; }
+    .cursor-pointer { cursor: pointer; }
+    .resize-none { resize: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Display & Flex & Grid */
+    .block { display: block; }
+    .inline { display: inline; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    /* Gaps */
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    /* Spacing */
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-10 { padding: 2.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pl-10 { padding-left: 2.5rem; }
+    .pl-14 { padding-left: 3.5rem; }
+
+    /* Sizing */
+    .w-1\.5 { width: 0.375rem; }
+    .w-2 { width: 0.5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-28 { width: 7rem; }
+    .w-3\/4 { width: 75%; }
+    .w-80 { width: 20rem; }
+    .w-96 { width: 24rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[18px\] { min-width: 18px; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-16 { height: 4rem; }
+    .h-80 { height: 20rem; }
+    .h-96 { height: 24rem; }
+    .h-full { height: 100%; }
+    .h-\[18px\] { height: 18px; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[200px\] { min-height: 200px; }
+
+    /* Borders & Radius */
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-r { border-right: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-dashed { border-style: dashed; }
+    .border-transparent { border-color: transparent; }
+
+    /* Typography */
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.015em; }
+    .leading-relaxed { line-height: 1.65; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .underline { text-decoration: underline; }
+    .underline-offset-2 { text-underline-offset: 2px; }
+
+    /* Surfaces & Colors */
+    .bg-white { background-color: var(--bg-card); }
+    .bg-white\/80 { background-color: var(--bg-header); }
+    .bg-white\/60 { background-color: var(--bg-card); opacity: 0.92; }
+    .bg-slate-50 { background-color: var(--bg-input); }
+    .bg-slate-50\/70 { background-color: var(--bg-subtle); }
+    .bg-slate-100 { background-color: var(--bg-subtle); }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-200\/70 { background-color: rgba(226, 232, 240, 0.7); }
+    .bg-slate-300 { background-color: #cbd5e1; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+
+    html.dark .dark\:bg-slate-800 { background-color: #1e293b; }
+    html.dark .dark\:bg-slate-800\/70 { background-color: rgba(30, 41, 59, 0.7); }
+    html.dark .dark\:bg-slate-700 { background-color: #334155; }
+    html.dark .dark\:bg-slate-900 { background-color: var(--bg-drawer); }
+    html.dark .dark\:bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.92); }
+    html.dark .dark\:bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.85); }
+    html.dark .dark\:bg-slate-900\/75 { background-color: rgba(15, 23, 42, 0.8); }
+    html.dark .dark\:bg-slate-900\/70 { background-color: rgba(15, 23, 42, 0.72); }
+    html.dark .dark\:bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.55); }
+    html.dark .dark\:bg-slate-950 { background-color: #020617; }
+    html.dark .dark\:bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.72); }
+    html.dark .dark\:bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
+    html.dark .dark\:bg-slate-950\/50 { background-color: rgba(2, 6, 23, 0.5); }
+    html.dark .dark\:bg-slate-950\/40 { background-color: rgba(2, 6, 23, 0.4); }
+    html.dark .dark\:bg-\[\#070b14\]\/80 { background-color: var(--bg-header); }
+    html.dark .dark\:bg-white { background-color: #f8fafc; }
+
+    /* Brand & Semantic Backgrounds */
+    .bg-gradient-to-br.from-indigo-500.to-teal-400 {
+      background-image: linear-gradient(135deg, #6366f1, #2dd4bf);
+    }
+    .bg-indigo-50 { background-color: #eef2ff; }
+    .bg-indigo-50\/70 { background-color: rgba(238, 242, 255, 0.8); }
+    .bg-indigo-500 { background-color: #6366f1; }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-indigo-500\/10 { background-color: rgba(99, 102, 241, 0.12); }
+    .bg-cyan-500\/10 { background-color: rgba(6, 182, 212, 0.12); }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.12); }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.12); }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-rose-500\/10 { background-color: rgba(244, 63, 94, 0.12); }
+    .bg-cyan-500 { background-color: #06b6d4; }
+
+    html.dark .dark\:bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.16); }
+    html.dark .dark\:bg-teal-500\/10 { background-color: rgba(20, 184, 166, 0.12); }
+    html.dark .dark\:bg-indigo-950\/40 { background-color: rgba(30, 27, 75, 0.45); }
+    html.dark .dark\:bg-indigo-950\/30 { background-color: rgba(30, 27, 75, 0.35); }
+    html.dark .dark\:bg-amber-950\/30 { background-color: rgba(69, 26, 3, 0.35); }
+    html.dark .dark\:bg-amber-950\/35 { background-color: rgba(69, 26, 3, 0.4); }
+    html.dark .dark\:bg-emerald-950\/40 { background-color: rgba(2, 44, 34, 0.45); }
+    html.dark .dark\:bg-rose-950\/40 { background-color: rgba(76, 5, 25, 0.45); }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: var(--text-faint); }
+    .text-slate-500 { color: var(--text-muted); }
+    .text-slate-600 { color: var(--text-secondary); }
+    .text-slate-700 { color: var(--text-secondary); }
+    .text-slate-900 { color: var(--text); }
+    .text-indigo-400 { color: #818cf8; }
+    .text-indigo-500 { color: #6366f1; }
+    .text-indigo-600 { color: #4f46e5; }
+    .text-indigo-700 { color: #4338ca; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-800 { color: #92400e; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-rose-500 { color: #f43f5e; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-cyan-600 { color: #0891b2; }
+
+    html.dark .dark\:text-slate-50 { color: #f8fafc; }
+    html.dark .dark\:text-slate-200 { color: #e2e8f0; }
+    html.dark .dark\:text-slate-300 { color: #cbd5e1; }
+    html.dark .dark\:text-slate-400 { color: #94a3b8; }
+    html.dark .dark\:text-slate-900 { color: #0f172a; }
+    html.dark .dark\:text-white { color: #ffffff; }
+    html.dark .dark\:text-indigo-300 { color: #a5b4fc; }
+    html.dark .dark\:text-amber-300 { color: #fcd34d; }
+    html.dark .dark\:text-emerald-300 { color: #6ee7b7; }
+    html.dark .dark\:text-emerald-600 { color: #059669; }
+    html.dark .dark\:text-rose-200 { color: #fecdd3; }
+    html.dark .dark\:text-rose-300 { color: #fda4af; }
+    html.dark .dark\:text-cyan-300 { color: #67e8f9; }
+
+    /* Semantic Borders */
+    .border-slate-100 { border-color: var(--border-soft); }
+    .border-slate-200 { border-color: var(--border); }
+    .border-slate-200\/70 { border-color: var(--border); }
+    .border-slate-200\/80 { border-color: var(--border); }
+    .border-slate-200\/90 { border-color: var(--border); }
+    .border-slate-300 { border-color: var(--border-strong); }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .border-indigo-500 { border-color: #6366f1; }
+    .border-indigo-500\/20 { border-color: rgba(99, 102, 241, 0.25); }
+    .border-indigo-500\/50 { border-color: rgba(99, 102, 241, 0.55); }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-500\/20 { border-color: rgba(245, 158, 11, 0.25); }
+    .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.55); }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-500\/20 { border-color: rgba(16, 185, 129, 0.25); }
+    .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.55); }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-rose-300 { border-color: #fda4af; }
+    .border-rose-500 { border-color: #f43f5e; }
+    .border-rose-500\/20 { border-color: rgba(244, 63, 94, 0.25); }
+    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.55); }
+    .border-cyan-500\/20 { border-color: rgba(6, 182, 212, 0.25); }
+    .border-cyan-500\/50 { border-color: rgba(6, 182, 212, 0.55); }
+
+    html.dark .dark\:border-slate-700 { border-color: #334155; }
+    html.dark .dark\:border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+    html.dark .dark\:border-slate-800 { border-color: #1e293b; }
+    html.dark .dark\:border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+    html.dark .dark\:border-indigo-900\/50 { border-color: rgba(49, 46, 129, 0.5); }
+    html.dark .dark\:border-indigo-900\/60 { border-color: rgba(49, 46, 129, 0.6); }
+    html.dark .dark\:border-amber-900\/60 { border-color: rgba(120, 53, 15, 0.6); }
+    html.dark .dark\:border-emerald-900\/60 { border-color: rgba(6, 78, 59, 0.6); }
+    html.dark .dark\:border-rose-900\/60 { border-color: rgba(136, 19, 55, 0.6); }
+
+    /* Effects & Shadows */
+    .blur-3xl { filter: blur(64px); }
+    .backdrop-blur-xl { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    .backdrop-blur-xs { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .shadow { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+    .shadow-xs, .shadow-sm { box-shadow: var(--shadow-sm); }
+    .shadow-md { box-shadow: var(--shadow-md); }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(79, 70, 229, 0.22); }
+    .shadow-xl, .shadow-2xl { box-shadow: var(--shadow-xl); }
+    .shadow-rose-500\/30 { box-shadow: 0 8px 22px rgba(244, 63, 94, 0.35); }
+    .opacity-0 { opacity: 0; }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-100 { opacity: 1; }
+    .transition-all { transition: all 0.18s ease; }
+    .transition-colors { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease; }
+    .transition-opacity { transition: opacity 0.2s ease; }
+    .transition-transform { transition: transform 0.2s ease; }
+    .duration-200 { transition-duration: 200ms; }
+    .ring-2 { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.32); }
+
+    /* Transforms */
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-x-full { transform: translateX(-100%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .translate-y-0 { transform: translateY(0); }
+    .translate-y-3 { transform: translateY(0.75rem); }
+
+    /* Toggle Switch Styling (exact peer emulation) */
+    label .peer + div {
+      position: relative;
+      display: inline-block;
+      transition: background-color 0.2s ease;
+    }
+    label .peer + div::after {
+      content: '';
+      position: absolute;
+      top: 0.125rem;
+      right: 0.125rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    #aiModeToggle + div::after { top: 0.25rem; right: 0.25rem; }
+    #emojiToggle:checked + div { background-color: #6366f1; }
+    #aiModeToggle:checked + div { background-color: #4f46e5; }
+    #emojiToggle:checked + div::after,
+    #aiModeToggle:checked + div::after { transform: translateX(-1rem); }
+    .w-10 { width: 2.5rem; }
+
+    /* Toast */
+    #toastInner {
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+    }
+
+    /* Sun/Moon theme icons */
+    #sunIcon { display: none; }
+    #moonIcon { display: block; }
+    html.dark #sunIcon { display: block; }
+    html.dark #moonIcon { display: none; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline !important; }
+    }
+
+    /* Input focus & interactive states */
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+    .hover\:bg-slate-100:hover { background-color: var(--bg-subtle); }
+    html.dark .dark\:hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-slate-200\/70:hover { background-color: rgba(226, 232, 240, 0.85); }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    html.dark .dark\:hover\:bg-rose-950\/30:hover { background-color: rgba(76, 5, 25, 0.35); }
+    .hover\:border-indigo-300:hover,
+    .hover\:border-indigo-400:hover { border-color: #818cf8; }
+    html.dark .dark\:hover\:border-indigo-500:hover { border-color: #6366f1; }
+    html.dark .dark\:hover\:border-indigo-700:hover { border-color: #4338ca; }
+    .hover\:border-slate-300:hover { border-color: var(--border-strong); }
+    html.dark .dark\:hover\:border-slate-700:hover { border-color: #334155; }
+    .hover\:border-rose-300:hover { border-color: #fda4af; }
+    .hover\:text-rose-500:hover { color: #f43f5e; }
+    .hover\:text-indigo-600:hover { color: #4f46e5; }
+    html.dark .dark\:hover\:text-indigo-300:hover { color: #a5b4fc; }
+    .hover\:text-slate-900:hover { color: var(--text); }
+    html.dark .dark\:hover\:text-slate-200:hover { color: #e2e8f0; }
+    .hover\:shadow-md:hover { box-shadow: var(--shadow-md); }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+    .active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    .accent-indigo-600 { accent-color: #4f46e5; }
+
+    /* Responsive breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-none { flex: none; }
+      .sm\:items-center { align-items: center; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:w-auto { width: auto; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:pb-0 { padding-bottom: 0; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-\[13px\] { font-size: 13px; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Background ambient glow -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -left-32 w-80 h-80 bg-cyan-500/10 dark:bg-teal-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-teal-400 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">لحن‌سنج <span class="text-xs font-normal text-slate-500 dark:text-slate-400 hidden sm:inline font-en-text ml-1">ToneBridge</span></h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">تبدیل فارسی به انگلیسی طبیعی با ۵ لحن مختلف</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Engine Status / Settings Button -->
+        <button id="openSettingsBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm" title="تنظیمات و حالت هوش مصنوعی">
+          <span id="engineDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="engineLabel" class="hidden sm:inline">موتور آفلاین</span>
+          <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+
+        <!-- History Button -->
+        <button id="openHistoryBtn" class="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm" title="تاریخچه">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+          </svg>
+          <span id="historyBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm" title="تغییر تم روشن/تاریک">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Input Card -->
+    <section class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/75 shadow-sm overflow-hidden">
+      <div class="p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <label for="persianInput" class="text-sm font-semibold flex items-center gap-2 text-slate-700 dark:text-slate-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            متن یا جمله فارسی
+          </label>
+          <div class="flex items-center gap-3">
+            <span id="charCount" class="text-[11px] text-slate-400">۰ نویسه</span>
+            <button id="clearInputBtn" class="text-xs text-slate-400 hover:text-rose-500 transition-colors hidden flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              پاک کردن
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <textarea
+            id="persianInput"
+            rows="3"
+            placeholder="جمله یا عبارت فارسی‌تان را اینجا بنویسید یا با دکمه میکروفون بگویید..."
+            class="w-full resize-none bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 pl-14 text-base sm:text-lg leading-relaxed placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+          ></textarea>
+          <button
+            type="button"
+            id="micBtn"
+            class="absolute left-3 top-3 w-10 h-10 rounded-xl flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:border-indigo-500 dark:hover:text-indigo-300 shadow-sm transition-all"
+            title="ورودی صوتی فارسی (تبدیل گفتار به متن و ترجمه خودکار)"
+            aria-label="ورودی صوتی فارسی"
+          >
+            <svg id="micIconIdle" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            <svg id="micIconStop" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Voice Listening Indicator -->
+        <div id="voiceStatusBar" class="hidden mt-2.5 rounded-xl px-3.5 py-2 text-xs flex items-center justify-between gap-2 border transition-all">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="voiceStatusDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="voiceStatusText" class="leading-relaxed"></span>
+          </div>
+          <button type="button" id="voiceStopLink" class="hidden shrink-0 text-[11px] font-semibold underline underline-offset-2 hover:opacity-80">توقف</button>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+          <!-- Emoji Toggle -->
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+            <input type="checkbox" id="emojiToggle" class="sr-only peer" checked />
+            <div class="relative w-9 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-indigo-500 transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:shadow after:transition-transform peer-checked:after:-translate-x-4"></div>
+            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">افزودن ایموجی مرتبط</span>
+          </label>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button id="convertBtn" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white text-sm font-semibold shadow-lg shadow-indigo-500/20 transition-all">
+              <svg id="convertIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5-7 7 7 7"/>
+              </svg>
+              <span id="convertBtnText">تبدیل به انگلیسی</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Try Example Pills -->
+      <div class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40 px-4 sm:px-5 py-3">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">نمونه‌های آماده (یک کلیک برای تست):</span>
+          <div class="flex items-center gap-1 overflow-x-auto pill-scroll" id="categoryFilterRow"></div>
+        </div>
+        <div id="examplePills" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Mode Tabs & View Switcher -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-1 sm:pb-0" id="styleTabs"></div>
+
+      <div class="inline-flex items-center p-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shrink-0 self-start sm:self-auto">
+        <button id="viewSingleBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/></svg>
+          نمای تکی
+        </button>
+        <button id="viewCompareBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          مقایسه همه
+        </button>
+      </div>
+    </section>
+
+    <!-- Status Notice Banner (Fallback or Error or AI Info) -->
+    <div id="statusBanner" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5 border animate-fade-in"></div>
+
+    <!-- Output Area -->
+    <section id="outputContainer" class="min-h-[200px]"></section>
+
+  </main>
+
+  <!-- History Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside id="historyDrawer" class="drawer-panel fixed top-0 left-0 h-full w-full max-w-sm bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl z-50 -translate-x-full flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <h2 class="font-bold text-sm">تاریخچه تبدیل‌ها</h2>
+      </div>
+      <button id="closeHistoryBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="historyList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <span id="clearConfirmWrap" class="hidden flex items-center gap-2 w-full justify-between">
+        <span class="text-xs text-rose-500 font-medium">همه پاک شود؟</span>
+        <div class="flex gap-1.5">
+          <button id="confirmClearHistoryBtn" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-medium">بله، پاک کن</button>
+          <button id="cancelClearHistoryBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs">انصراف</button>
+        </div>
+      </span>
+      <button id="clearHistoryBtn" class="w-full py-2 rounded-xl text-xs font-medium text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/50 transition-all">پاک کردن کل تاریخچه</button>
+    </div>
+  </aside>
+
+  <!-- Settings / AI API Drawer -->
+  <aside id="settingsDrawer" class="drawer-panel fixed top-0 left-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl z-50 -translate-x-full flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+        <h2 class="font-bold text-sm">تنظیمات و حالت هوش مصنوعی (AI)</h2>
+      </div>
+      <button id="closeSettingsBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Mode Toggle Card -->
+      <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold">حالت هوش مصنوعی زنده (Gemini)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">برای تبدیل دقیق و بی‌محدودیت هر جمله آزاد فارسی</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="aiModeToggle" class="sr-only peer" />
+            <div class="w-10 h-5.5 h-6 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-1 after:right-1 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-transform peer-checked:after:-translate-x-4"></div>
+          </label>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200/70 dark:border-slate-800">
+          کلید API شما فقط در <code class="font-en-text px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">localStorage</code> مرورگر خودتان ذخیره می‌شود و مستقیم به سرور Google Gemini ارسال می‌گردد. در صورت خاموش بودن یا وارد نکردن کلید، موتور آفلاین داخلی همیشه بدون اینترنت کار می‌کند.
+        </p>
+      </div>
+
+      <!-- API Key Input -->
+      <div class="space-y-2">
+        <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">کلید Gemini API (اختیاری)</label>
+        <div class="relative">
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="font-en-text w-full px-3.5 py-2.5 pl-10 rounded-xl text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+          <button type="button" id="toggleKeyVisibility" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="نمایش/مخفی کردن کلید">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Model Selector -->
+      <div class="space-y-2">
+        <label for="modelSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">مدل Gemini</label>
+        <select id="modelSelect" class="font-en-text w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+          <option value="gemini-3.8-flash">gemini-3.8-flash (پیشنهادی، سریع)</option>
+          <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (سبک و پشتیبان)</option>
+        </select>
+        <div id="settingsApiStatus" class="hidden rounded-xl px-3 py-2 text-[11px] leading-relaxed border"></div>
+      </div>
+
+      <!-- Speech Rate -->
+      <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center justify-between">
+          <label for="speechRateInput" class="text-xs font-semibold text-slate-700 dark:text-slate-300">سرعت تلفظ صوتی (انگلیسی)</label>
+          <span id="speechRateValue" class="text-xs text-indigo-500 font-en-text font-medium">0.95x</span>
+        </div>
+        <input type="range" id="speechRateInput" min="0.7" max="1.3" step="0.05" value="0.95" class="w-full accent-indigo-600" />
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button id="saveSettingsBtn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-md shadow-indigo-500/20">ذخیره تنظیمات</button>
+        <button id="removeApiKeyBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-500 hover:text-rose-500 hover:border-rose-300 transition-all">حذف کلید</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div id="toastInner" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2"></div>
+  </div>
+
+    <script>
+// =========================================================
+    // 1. Styles Definition
+    // =========================================================
+    const STYLES = [
+      {
+        id: 'casual',
+        fa: 'محاوره روزمره',
+        en: 'Casual / Everyday',
+        accent: 'indigo',
+        badgeClass: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/20',
+        ringClass: 'ring-indigo-500/30 border-indigo-500/50',
+        dotClass: 'bg-indigo-500',
+        defaultTip: 'طبیعی‌ترین لحن برای صحبت‌های روزمره با دوستان، آشنایان و چت‌های معمولی.'
+      },
+      {
+        id: 'slang',
+        fa: 'خیابانی / اسلنگ',
+        en: 'Street / Slang',
+        accent: 'amber',
+        badgeClass: 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/20',
+        ringClass: 'ring-amber-500/30 border-amber-500/50',
+        dotClass: 'bg-amber-500',
+        defaultTip: 'لحن پرانرژی، خودمانی و کوچه-بازاری؛ مناسب دوستان صمیمی و شبکه‌های اجتماعی.'
+      },
+      {
+        id: 'formal',
+        fa: 'اداری و رسمی',
+        en: 'Formal / Business',
+        accent: 'emerald',
+        badgeClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/20',
+        ringClass: 'ring-emerald-500/30 border-emerald-500/50',
+        dotClass: 'bg-emerald-500',
+        defaultTip: 'مناسب ایمیل کاری، پیام به مدیر یا مشتری، و مکاتبات حرفه‌ای.'
+      },
+      {
+        id: 'friendly',
+        fa: 'صمیمی و دوستانه',
+        en: 'Warm / Friendly',
+        accent: 'rose',
+        badgeClass: 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-500/20',
+        ringClass: 'ring-rose-500/30 border-rose-500/50',
+        dotClass: 'bg-rose-500',
+        defaultTip: 'گرم، محترمانه و دلنشین؛ عالی برای همکاران نزدیک، خانواده و پیام‌های صمیمی.'
+      },
+      {
+        id: 'direct',
+        fa: 'کوتاه و مستقیم',
+        en: 'Short / Direct / Texting',
+        accent: 'cyan',
+        badgeClass: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border-cyan-500/20',
+        ringClass: 'ring-cyan-500/30 border-cyan-500/50',
+        dotClass: 'bg-cyan-500',
+        defaultTip: 'خلاصه و سریع برای پیامک، اسلک، واتساپ یا وقتی عجله دارید.'
+      }
+    ];
+
+    // =========================================================
+    // 2. Comprehensive Offline Dictionary (42 Real Phrases)
+    // =========================================================
+    const CATEGORIES = [
+      { id: 'all', label: 'همه' },
+      { id: 'everyday', label: 'روزمره' },
+      { id: 'work', label: 'کاری' },
+      { id: 'slang', label: 'اسلنگ' },
+      { id: 'apology', label: 'عذرخواهی' },
+      { id: 'scheduling', label: 'زمان‌بندی' },
+      { id: 'compliment', label: 'تمجید' },
+      { id: 'reaction', label: 'واکنش' }
+    ];
+
+    const DICTIONARY = [
+      // --- Scheduling ---
+      {
+        fa: 'میشه فردا ساعت ۱۰ جلسه رو بذاریم؟',
+        aliases: ['میشه فردا ساعت ۱۰ جلسه بذاریم', 'فردا ساعت ۱۰ جلسه بذاریم', 'جلسه رو بذاریم فردا ساعت ۱۰', 'میشه فردا ده جلسه بذاریم'],
+        category: 'scheduling',
+        pill: 'میشه فردا ساعت ۱۰ جلسه رو بذاریم؟',
+        outputs: {
+          casual: { text: "Can we put the meeting at 10 tomorrow?", emoji: "📅", tip: "سؤال معمولی و استاندارد برای همکار یا دوست در چت." },
+          slang: { text: "Down to jump on a call tomorrow at 10?", emoji: "🕙🔥", tip: "خیلی خودمونی؛ انگار با هم‌تیمی نزدیکت صحبت می‌کنی." },
+          formal: { text: "Would it be possible to schedule the meeting for 10:00 AM tomorrow?", emoji: "📅", tip: "کاملاً حرفه‌ای و مناسب ایمیل رسمی یا دعوت از مدیر و مشتری." },
+          friendly: { text: "Hey! Would tomorrow at 10 work for our meeting?", emoji: "😊📅", tip: "صمیمی و محترمانه؛ بهترین گزینه برای اسلک یا تیم." },
+          direct: { text: "Meeting tomorrow at 10?", emoji: "🕙", tip: "کوتاه و سریع برای پیامک یا چت‌های شلوغ." }
+        }
+      },
+      {
+        fa: 'کی وقت داری با هم حرف بزنیم؟',
+        aliases: ['کی وقت داری حرف بزنیم', 'کی وقتت آزاده', 'کی فرصت داری صحبت کنیم', 'کی میتونی حرف بزنیم'],
+        category: 'scheduling',
+        pill: 'کی وقت داری با هم حرف بزنیم؟',
+        outputs: {
+          casual: { text: "When are you free to talk?", emoji: "💬", tip: "مناسب پیام به دوست یا همکار هم‌سطح." },
+          slang: { text: "Yo, when you got a sec to chat?", emoji: "👀💬", tip: "خودمونی و راحت برای چت سریع." },
+          formal: { text: "When would be a convenient time for us to speak?", emoji: "📞", tip: "مؤدبانه و رسمی برای هماهنگی تلفنی یا جلسه." },
+          friendly: { text: "Hey, when do you have some time to catch up?", emoji: "☕💬", tip: "گرمی و حس صمیمیت دارد؛ مناسب دوستان و آشنایان." },
+          direct: { text: "Free to talk when?", emoji: "⏱️", tip: "بسیار کوتاه؛ بیشتر مناسب پیامک سریع." }
+        }
+      },
+      {
+        fa: 'میشه بندازیمش هفته بعد؟',
+        aliases: ['میشه بندازیم هفته بعد', 'بندازیمش هفته بعد', 'بشه هفته بعد', 'میتونیم موکول کنیم به هفته بعد'],
+        category: 'scheduling',
+        pill: 'میشه بندازیمش هفته بعد؟',
+        outputs: {
+          casual: { text: "Can we push it to next week?", emoji: "📆", tip: "عبارت خیلی رایج انگلیسی با فعل push it." },
+          slang: { text: "Any chance we can punt this to next week?", emoji: "😅📆", tip: "اصطلاح محاوره‌ای آمریکایی؛ punt یعنی موکول کردن." },
+          formal: { text: "Could we please reschedule this for next week?", emoji: "🗓️", tip: "محترمانه و مناسب مکاتبات کاری." },
+          friendly: { text: "Would you mind if we moved this to next week?", emoji: "🙏📅", tip: "نرم و با ملاحظه؛ طرف مقابل حس بدی نمی‌گیرد." },
+          direct: { text: "Let's move it to next week.", emoji: "➡️", tip: "قاطع و کوتاه برای وقتی تصمیم نهایی است." }
+        }
+      },
+      {
+        fa: 'من ۱۰ دقیقه دیگه می‌رسم',
+        aliases: ['ده دقیقه دیگه میرسم', '۱۰ دقیقه دیگه میرسم', 'تو راهم ده دقیقه دیگه میرسم', 'تا ده دقیقه دیگه اونجام'],
+        category: 'scheduling',
+        pill: 'من ۱۰ دقیقه دیگه می‌رسم',
+        outputs: {
+          casual: { text: "I'll be there in 10 minutes.", emoji: "🚗", tip: "ساده، طبیعی و پرکاربردترین حالت." },
+          slang: { text: "Be there in 10, almost pullin' up!", emoji: "🏃‍♂️💨", tip: "پرانرژی و خودمونی برای دوستان." },
+          formal: { text: "I expect to arrive in approximately ten minutes.", emoji: "", tip: "رسمی؛ برای قرارهای کاری مهم." },
+          friendly: { text: "Almost there! See you in about 10 minutes!", emoji: "😊🚗", tip: "مثبت و خوش‌برخورد برای قرارهای دوستانه." },
+          direct: { text: "ETA 10 mins.", emoji: "⏱️", tip: "فوق‌العاده کوتاه و متداول در پیامک (ETA = زمان رسیدن)." }
+        }
+      },
+      {
+        fa: 'بذار تقویمم رو چک کنم بهت خبر میدم',
+        aliases: ['بذار چک کنم بهت خبر میدم', 'برنامه مو چک میکنم بهت میگم', 'تقویممو ببینم خبرت میکنم'],
+        category: 'scheduling',
+        pill: 'بذار چک کنم بهت خبر میدم',
+        outputs: {
+          casual: { text: "Let me check my calendar and get back to you.", emoji: "📅", tip: "استاندارد و بسیار پرکاربرد در مکالمه." },
+          slang: { text: "Lemme check my schedule and I'll hit you up.", emoji: "📲", tip: "عبارت hit you up برای دوستان نزدیک." },
+          formal: { text: "Allow me to check my availability and follow up with you shortly.", emoji: "", tip: "ایده‌آل برای ایمیل کاری." },
+          friendly: { text: "Let me take a quick look at my schedule and I'll let you know!", emoji: "😊📅", tip: "مؤدبانه و گرم برای تیم و دوستان." },
+          direct: { text: "Checking my calendar, will update you.", emoji: "✔️", tip: "سریع و شفاف." }
+        }
+      },
+
+      // --- Apology ---
+      {
+        fa: 'شرمنده دیر جواب دادم',
+        aliases: ['ببخشید دیر جواب دادم', 'شرمنده که دیر جواب دادم', 'معذرت میخوام دیر جواب دادم', 'دیر سین زدم ببخشید'],
+        category: 'apology',
+        pill: 'شرمنده دیر جواب دادم',
+        outputs: {
+          casual: { text: "Sorry for the late reply!", emoji: "😅", tip: "رایج‌ترین جمله برای جواب دادن به پیام قدیمی." },
+          slang: { text: "My bad for ghosting you, just saw this!", emoji: "🤦‍♂️", tip: "فقط برای دوستان صمیمی؛ با لحن شوخی." },
+          formal: { text: "My apologies for the delayed response.", emoji: "", tip: "حرفه‌ای و بی‌نقص برای ایمیل‌های کاری." },
+          friendly: { text: "So sorry for getting back to you so late! Thanks for being patient.", emoji: "🙏💛", tip: "عذرخواهی همراه با قدردانی؛ بسیار دلنشین." },
+          direct: { text: "Sorry for the delay.", emoji: "", tip: "خلاصه و محترمانه برای چت کاری سریع." }
+        }
+      },
+      {
+        fa: 'ببخشید حواسم نبود',
+        aliases: ['شرمنده حواسم نبود', 'حواسم نبود ببخشید', 'ببخشید اصلا حواسم نبود'],
+        category: 'apology',
+        pill: 'ببخشید حواسم نبود',
+        outputs: {
+          casual: { text: "Sorry, I wasn't paying attention.", emoji: "😅", tip: "صادقانه و طبیعی در مکالمات روزمره." },
+          slang: { text: "Oops, my bad, totally spaced out!", emoji: "🙈", tip: "اصطلاح spaced out یعنی یهو ذهنم رفت یه جای دیگه." },
+          formal: { text: "I apologize for the oversight.", emoji: "", tip: "کلمه oversight خیلی حرفه‌ای‌تر از گفتن اشتباه است." },
+          friendly: { text: "Oh gosh, sorry about that! I completely missed it.", emoji: "🙏", tip: "گرم و بی‌تکلف." },
+          direct: { text: "My bad, missed that.", emoji: "✋", tip: "کوتاه و مستقیم بدون حاشیه." }
+        }
+      },
+      {
+        fa: 'تقصیر من بود، الان درستش می‌کنم',
+        aliases: ['تقصیر من بود الان درستش میکنم', 'اشتباه از من بود درستش میکنم', 'سوتی از من بود الان ردیفش میکنم'],
+        category: 'apology',
+        pill: 'تقصیر من بود، الان درستش می‌کنم',
+        outputs: {
+          casual: { text: "That's on me—I'll fix it right away.", emoji: "🛠️", tip: "عبارت That's on me مسئولیت‌پذیری طبیعی را نشان می‌دهد." },
+          slang: { text: "Totally my bad, I'm on it right now.", emoji: "🙏⚡", tip: "سریع و رفاقتی." },
+          formal: { text: "That was my mistake. I am resolving it immediately.", emoji: "", tip: "قاطع و حرفه‌ای؛ اعتماد همکار یا مشتری را حفظ می‌کند." },
+          friendly: { text: "Ah, my fault! I'll get that sorted out for you right now.", emoji: "😊🔧", tip: "با حس همکاری بالا و اطمینان‌بخش." },
+          direct: { text: "My fault. Fixing it now.", emoji: "⚡", tip: "دقیق و فوری." }
+        }
+      },
+      {
+        fa: 'معذرت می‌خوام که دیر رسیدم',
+        aliases: ['ببخشید دیر رسیدم', 'شرمنده دیر کردم', 'ببخشید که دیر اومدم', 'معذرت میخوام بابت تاخیر'],
+        category: 'apology',
+        pill: 'معذرت می‌خوام که دیر رسیدم',
+        outputs: {
+          casual: { text: "Sorry I'm late!", emoji: "😅", tip: "رایج‌ترین شکل عذرخواهی برای تأخیر." },
+          slang: { text: "My bad, running super late today!", emoji: "🏃💨", tip: "خودمونی؛ برای وقتی کمی عجله داری." },
+          formal: { text: "Please accept my apologies for the delay.", emoji: "", tip: "بسیار محترمانه برای جلسات مهم." },
+          friendly: { text: "So sorry to keep you waiting! Thanks for bearing with me.", emoji: "🙏", tip: "بابت صبر طرف مقابل هم تشکر می‌کند." },
+          direct: { text: "Sorry for being late.", emoji: "", tip: "ساده و سریع." }
+        }
+      },
+
+      // --- Work ---
+      {
+        fa: 'فایل رو برات فرستادم، لطفا بررسی کن',
+        aliases: ['فایل رو فرستادم بررسی کن', 'فایل را ارسال کردم لطفا چک کنید', 'فایل رو برات ایمیل کردم یه نگاه بنداز'],
+        category: 'work',
+        pill: 'فایل رو برات فرستادم، لطفاً بررسی کن',
+        outputs: {
+          casual: { text: "I sent you the file—take a look when you can.", emoji: "📎", tip: "محترمانه و راحت برای همکار." },
+          slang: { text: "Just dropped the file in your inbox, give it a peek!", emoji: "📂👀", tip: "مناسب چت‌های تیمی خیلی خودمونی." },
+          formal: { text: "Please find the attached file for your review.", emoji: "📎", tip: "فرمول کلاسیک و بی‌نقص ایمیل‌های رسمی." },
+          friendly: { text: "Hey, I just sent over the file! Let me know what you think.", emoji: "😊📄", tip: "حس همکاری و باز بودن برای فیدبک." },
+          direct: { text: "File sent. Please review.", emoji: "📎", tip: "کوتاه و شفاف برای اسلک یا ایمیل سریع." }
+        }
+      },
+      {
+        fa: 'این کار تا کی باید تموم بشه؟',
+        aliases: ['این پروژه تا کی ددلاین داره', 'تا کی باید تحویل بدم', 'ددلاینش کی هست', 'کی باید تمومش کنم'],
+        category: 'work',
+        pill: 'این کار تا کی باید تموم بشه؟',
+        outputs: {
+          casual: { text: "When do you need this done by?", emoji: "⏰", tip: "طبیعی‌ترین جمله برای پرسیدن ددلاین." },
+          slang: { text: "What's the deadline on this bad boy?", emoji: "⏳😅", tip: "شوخ و خودمونی؛ فقط برای هم‌تیمی نزدیک." },
+          formal: { text: "Could you please confirm the deadline for this deliverable?", emoji: "", tip: "حرفه‌ای و دقیق برای مدیر پروژه یا مشتری." },
+          friendly: { text: "Just checking in—what's our target timeline for this?", emoji: "🗓️", tip: "نرم و غیرتهاجمی." },
+          direct: { text: "What's the deadline?", emoji: "⏰", tip: "مستقیم و سریع." }
+        }
+      },
+      {
+        fa: 'دارم روش کار می‌کنم، به محض اینکه تموم شد خبر میدم',
+        aliases: ['دارم روش کار میکنم تموم شد خبر میدم', 'در حال انجامه تموم شد میگم', 'روش کار میکنم بهت اطلاع میدم'],
+        category: 'work',
+        pill: 'دارم روش کار می‌کنم، تموم شد خبر میدم',
+        outputs: {
+          casual: { text: "I'm working on it—I'll let you know as soon as it's done.", emoji: "💻", tip: "شفاف و اطمینان‌بخش." },
+          slang: { text: "On it! I'll ping you the second it's wrapped.", emoji: "⚡", tip: "اصطلاح wrapped در پروژه‌ها یعنی جمع‌وجور و تموم شد." },
+          formal: { text: "I am currently working on this and will update you once it is complete.", emoji: "", tip: "ایده‌آل برای گزارش وضعیت رسمی." },
+          friendly: { text: "Already on it! I'll send you a quick update as soon as it's ready.", emoji: "🙌✨", tip: "نشان‌دهنده اشتیاق و همکاری." },
+          direct: { text: "In progress. Will update soon.", emoji: "🔄", tip: "مناسب استاتوس کوتاه در تسک‌منیجر." }
+        }
+      },
+      {
+        fa: 'ممنون که پیگیری کردی',
+        aliases: ['مرسی که پیگیری کردی', 'ممنون بابت پیگیری', 'دمت گرم پیگیری کردی'],
+        category: 'work',
+        pill: 'ممنون که پیگیری کردی',
+        outputs: {
+          casual: { text: "Thanks for following up!", emoji: "🙏", tip: "مناسب چت و ایمیل‌های روزمره کاری." },
+          slang: { text: "Appreciate you staying on top of this!", emoji: "🙌🔥", tip: "قدردانی با انرژی بالا." },
+          formal: { text: "Thank you for your prompt follow-up on this matter.", emoji: "", tip: "بسیار حرفه‌ای و رسمی." },
+          friendly: { text: "Really appreciate you checking in and following up on this!", emoji: "😊🙏", tip: "صمیمی و مؤدبانه." },
+          direct: { text: "Thanks for the follow-up.", emoji: "👍", tip: "کوتاه و مؤثر." }
+        }
+      },
+      {
+        fa: 'یه سوال کوتاه داشتم',
+        aliases: ['یه سوال کوچیک داشتم', 'میشه یه سوال بپرسم', 'یه سوال داشتم'],
+        category: 'work',
+        pill: 'یه سوال کوتاه داشتم',
+        outputs: {
+          casual: { text: "I had a quick question.", emoji: "❓", tip: "بهترین شروع برای پیام کاری کوتاه." },
+          slang: { text: "Quick Q for ya!", emoji: "🙋‍♂️", tip: "خیلی رایج در اسلک و تیم‌های استارتاپی." },
+          formal: { text: "I have a brief inquiry when you have a moment.", emoji: "", tip: "محترمانه و مناسب ایمیل رسمی." },
+          friendly: { text: "Hey! Got a minute for a quick question?", emoji: "😊", tip: "زمان طرف مقابل را هم لحاظ می‌کند." },
+          direct: { text: "Quick question:", emoji: "❓", tip: "سر راست؛ بلافاصله بعدش سوال رو بنویس." }
+        }
+      },
+
+      // --- Street / Slang ---
+      {
+        fa: 'دمت گرم، خیلی حال دادی',
+        aliases: ['دمت گرم', 'خیلی حال دادی', 'مرسی دمت گرم', 'دمت گرم واقعا'],
+        category: 'slang',
+        pill: 'دمت گرم، خیلی حال دادی',
+        outputs: {
+          casual: { text: "Thanks a lot, you really helped me out!", emoji: "🙏", tip: "تشکر واقعی و طبیعی برای کمک بزرگ." },
+          slang: { text: "You're a real one, seriously clutch!", emoji: "🔥🙌", tip: "اصطلاح clutch یعنی دقیقاً وقتی لازم بود به دادم رسیدی." },
+          formal: { text: "Thank you very much; your assistance was greatly appreciated.", emoji: "", tip: "معادل کاملاً رسمی برای تشکر ویژه." },
+          friendly: { text: "You're the best, thank you so much! That really made my day.", emoji: "🥰🙏", tip: "صمیمی و بسیار انرژی‌بخش." },
+          direct: { text: "Huge thanks!", emoji: "🙌", tip: "ساده و پرحرارت." }
+        }
+      },
+      {
+        fa: 'چه خفنه!',
+        aliases: ['خیلی خفنه', 'عجب چیز خفنیه', 'خیلی باحاله', 'چه باحاله'],
+        category: 'slang',
+        pill: 'چه خفنه!',
+        outputs: {
+          casual: { text: "That's so cool!", emoji: "😎", tip: "ساده و پرکاربرد برای تحسین هر چیزی." },
+          slang: { text: "Yo, that's sick!", emoji: "🔥🤯", tip: "sick در اسلنگ انگلیسی دقیقاً به معنی خفن و معرکه است." },
+          formal: { text: "That is remarkably impressive.", emoji: "", tip: "تحسین رسمی و حرفه‌ای." },
+          friendly: { text: "Oh wow, that is awesome! I love it!", emoji: "🤩✨", tip: "پرانرژی و دلگرم‌کننده." },
+          direct: { text: "So cool!", emoji: "🔥", tip: "کوتاه و فوری." }
+        }
+      },
+      {
+        fa: 'حله، رو من حساب کن',
+        aliases: ['حله', 'ردیفه رو من حساب کن', 'رو من حساب کن', 'اوکیه انجامش میدم'],
+        category: 'slang',
+        pill: 'حله، رو من حساب کن',
+        outputs: {
+          casual: { text: "Sounds good, count on me.", emoji: "👌", tip: "اطمینان‌بخش و دوستانه." },
+          slang: { text: "Say less, I got you!", emoji: "🫡🔥", tip: "Say less یعنی دیگه چیزی نگو، ردیفش می‌کنم." },
+          formal: { text: "Understood. You can rely on me to handle it.", emoji: "", tip: "مناسب تعهد کاری رسمی." },
+          friendly: { text: "Of course! You can definitely count on me.", emoji: "😊💪", tip: "حس همراهی کامل." },
+          direct: { text: "Got it. Consider it done.", emoji: "✔️", tip: "قاطع و کوتاه." }
+        }
+      },
+      {
+        fa: 'بی‌خیال، مهم نیست',
+        aliases: ['بیخیال', 'ولش کن مهم نیست', 'بی خیال بابا', 'مهم نیست بیخیال'],
+        category: 'slang',
+        pill: 'بی‌خیال، مهم نیست',
+        outputs: {
+          casual: { text: "Never mind, it doesn't matter.", emoji: "🤷", tip: "رایج‌ترین معادل روزمره." },
+          slang: { text: "Forget about it, no biggie.", emoji: "✌️", tip: "no biggie یعنی اصلاً موضوع خاصی نیست." },
+          formal: { text: "Please disregard that; it is not an issue.", emoji: "", tip: "مناسب محیط کاری و رسمی." },
+          friendly: { text: "Don't even worry about it, it's all good!", emoji: "😊💛", tip: "خیال طرف مقابل را راحت می‌کند." },
+          direct: { text: "No worries, ignore it.", emoji: "👌", tip: "کوتاه و بدون حاشیه." }
+        }
+      },
+      {
+        fa: 'حوصله نداشتم امروز بیام',
+        aliases: ['حال نداشتم بیام', 'حوصله ندارم', 'حوصلم سر رفت', 'امروز حوصله نداشتم'],
+        category: 'slang',
+        pill: 'حوصله نداشتم امروز بیام',
+        outputs: {
+          casual: { text: "I didn't feel like coming today.", emoji: "😴", tip: "طبیعی و صادقانه." },
+          slang: { text: "Honestly wasn't feeling the vibe today.", emoji: "🫠", tip: "اصطلاح خودمونی برای نداشتن انرژی یا حوصله." },
+          formal: { text: "I was unable to attend today.", emoji: "", tip: "نسخه محترمانه بدون آوردن دلیل شخصی." },
+          friendly: { text: "I just wasn't up for it today, sorry!", emoji: "😅💛", tip: "صمیمی و محترمانه با دوست." },
+          direct: { text: "Not in the mood today.", emoji: "😕", tip: "صریح و خلاصه." }
+        }
+      },
+      {
+        fa: 'ایول، دمت گرم!',
+        aliases: ['ایول', 'ایول بابا', 'آفرین ایول'],
+        category: 'slang',
+        pill: 'ایول، دمت گرم!',
+        outputs: {
+          casual: { text: "Nice one, well done!", emoji: "👏", tip: "تشویق دوستانه و معمولی." },
+          slang: { text: "Ayy, big W! Respect!", emoji: "🏆🔥", tip: "Big W یعنی برد بزرگ؛ اصطلاح خیلی رایج نسل جدید." },
+          formal: { text: "Congratulations on a job well done.", emoji: "", tip: "تحسین رسمی و اداری." },
+          friendly: { text: "Way to go! I'm so proud of you!", emoji: "🥳🎉", tip: "پر از انرژی مثبت." },
+          direct: { text: "Nice!", emoji: "🔥", tip: "واکنش یک‌کلمه‌ای سریع." }
+        }
+      },
+      {
+        fa: 'کرک و پرم ریخت!',
+        aliases: ['پرام ریخت', 'مغزم ترکید', 'شوکه شدم'],
+        category: 'slang',
+        pill: 'کرک و پرم ریخت!',
+        outputs: {
+          casual: { text: "That totally blew my mind!", emoji: "🤯", tip: "بهترین معادل اصطلاحی انگلیسی." },
+          slang: { text: "I'm literally shook!", emoji: "💀🤯", tip: "اسلنگ پرطرفدار شبکه‌های اجتماعی." },
+          formal: { text: "That is quite astonishing.", emoji: "", tip: "تعجب مودبانه و رسمی." },
+          friendly: { text: "Whoa, I was completely blown away by that!", emoji: "😮✨", tip: "حالت دوستانه و هیجان‌زده." },
+          direct: { text: "Mind blown.", emoji: "🤯", tip: "کوتاه و موجز." }
+        }
+      },
+      {
+        fa: 'این فازش چیه؟',
+        aliases: ['فازش چیه', 'چرا اینطوریه', 'چه فازی برداشته'],
+        category: 'slang',
+        pill: 'این فازش چیه؟',
+        outputs: {
+          casual: { text: "What's going on with them?", emoji: "🤔", tip: "سؤال طبیعی وقتی رفتار کسی عجیب است." },
+          slang: { text: "What's their deal, bro?", emoji: "🤨", tip: "What's their deal دقیق‌ترین معادل 'فازش چیه' است." },
+          formal: { text: "I am unsure about their intentions here.", emoji: "", tip: "بازگویی مؤدبانه در محیط حرفه‌ای." },
+          friendly: { text: "Hmm, I'm not quite sure what's up with them today.", emoji: "🤔", tip: "ملایم‌تر و غیرقضاوت‌گر." },
+          direct: { text: "What's their deal?", emoji: "🤨", tip: "کوتاه و سرراست." }
+        }
+      },
+
+      // --- Everyday ---
+      {
+        fa: 'چطوری؟ چه خبر؟',
+        aliases: ['چطوری چه خبر', 'سلام چطوری چه خبر', 'چخبر', 'خوبی چه خبر', 'اوضاع چطوره'],
+        category: 'everyday',
+        pill: 'چطوری؟ چه خبر؟',
+        outputs: {
+          casual: { text: "Hey, how are you? What's new?", emoji: "👋", tip: "احوال‌پرسی رایج و طبیعی." },
+          slang: { text: "Yo, what's good? What's the word?", emoji: "🤙", tip: "خیلی خودمونی؛ مناسب دوستان." },
+          formal: { text: "Hello, how have you been? I hope all is well.", emoji: "", tip: "شروع شیک برای ایمیل یا پیام رسمی." },
+          friendly: { text: "Hey there! How's everything going with you?", emoji: "😊👋", tip: "گرم و دعوت‌کننده به گفتگو." },
+          direct: { text: "Hey, what's up?", emoji: "👋", tip: "کوتاه‌ترین احوال‌پرسی روزمره." }
+        }
+      },
+      {
+        fa: 'خیلی ممنون، دستت درد نکنه',
+        aliases: ['دستت درد نکنه', 'خیلی ممنون', 'مرسی دستت درد نکنه', 'لطف کردی ممنون'],
+        category: 'everyday',
+        pill: 'خیلی ممنون، دستت درد نکنه',
+        outputs: {
+          casual: { text: "Thanks so much, really appreciate it!", emoji: "🙏", tip: "معادل صمیمی و دقیق برای 'دستت درد نکنه'." },
+          slang: { text: "Big love, thanks a ton!", emoji: "💯🙏", tip: "تشکر خودمونی و پرحرارت." },
+          formal: { text: "Thank you very much for your kind help.", emoji: "", tip: "رسمی و محترمانه." },
+          friendly: { text: "Thank you so much! You're so kind for doing that.", emoji: "💛😊", tip: "قدردانی با احساس گرم." },
+          direct: { text: "Thanks a lot!", emoji: "👍", tip: "سریع و مودبانه." }
+        }
+      },
+      {
+        fa: 'خسته نباشی',
+        aliases: ['خسته نباشید', 'خسته نباشی واقعا', 'خدا قوت'],
+        category: 'everyday',
+        pill: 'خسته نباشی',
+        outputs: {
+          casual: { text: "Good work today! Hope you get some rest.", emoji: "💪", tip: "چون 'خسته نباشی' معادل کلمه‌به‌کلمه ندارد، این بهترین حالت است." },
+          slang: { text: "Respect the hustle—go chill now!", emoji: "🔥🛋️", tip: "خودمونی برای رفیقی که کلی کار کرده." },
+          formal: { text: "Thank you for your hard work and dedication.", emoji: "", tip: "بسیار مناسب تقدیر از تیم یا همکار." },
+          friendly: { text: "Great job today! Make sure to get some good rest.", emoji: "☕✨", tip: "گرم و همدلانه." },
+          direct: { text: "Great work today.", emoji: "👏", tip: "خلاصه و محترمانه." }
+        }
+      },
+      {
+        fa: 'مراقب خودت باش',
+        aliases: ['مواظب خودت باش', 'مراقب خودتون باشید', 'حواست به خودت باشه'],
+        category: 'everyday',
+        pill: 'مراقب خودت باش',
+        outputs: {
+          casual: { text: "Take care of yourself!", emoji: "💛", tip: "صمیمی و استاندارد." },
+          slang: { text: "Stay safe out there, catch ya later!", emoji: "✌️", tip: "مناسب خداحافظی دوستانه." },
+          formal: { text: "Please take good care. Wishing you all the best.", emoji: "", tip: "پایان محترمانه و گرم برای ایمیل." },
+          friendly: { text: "Take care of yourself and stay well! Talk soon.", emoji: "🤗✨", tip: "حس توجه و دلسوزی دارد." },
+          direct: { text: "Take care.", emoji: "👋", tip: "کوتاه و همیشه درست." }
+        }
+      },
+      {
+        fa: 'اصلاً مشکلی نیست',
+        aliases: ['مشکلی نیست', 'اشکالی نداره', 'خیلی هم خوبه مشکلی نیست', 'فدای سرت'],
+        category: 'everyday',
+        pill: 'اصلاً مشکلی نیست',
+        outputs: {
+          casual: { text: "No problem at all!", emoji: "👌", tip: "پاسخ طبیعی به عذرخواهی یا درخواست." },
+          slang: { text: "You're totally fine, no sweat!", emoji: "😎", tip: "no sweat یعنی هیچ زحمتی نیست." },
+          formal: { text: "Not a problem at all. Please do not worry.", emoji: "", tip: "بسیار مؤدبانه و رسمی." },
+          friendly: { text: "Oh, no worries at all! You're completely fine.", emoji: "😊", tip: "آرامش‌بخش و دلگرم‌کننده." },
+          direct: { text: "All good.", emoji: "👍", tip: "دو کلمه‌ای و بسیار رایج." }
+        }
+      },
+      {
+        fa: 'من که پایه هستم',
+        aliases: ['من پایه ام', 'پایه ام', 'من هستم', 'من موافقم بریم'],
+        category: 'everyday',
+        pill: 'من که پایه هستم',
+        outputs: {
+          casual: { text: "I'm definitely in!", emoji: "🙋‍♂️", tip: "پاسخ سریع به هر پیشنهاد دوستانه." },
+          slang: { text: "Say no more, I'm so down!", emoji: "🔥🙌", tip: "I'm down یعنی صددرصد پایه هستم." },
+          formal: { text: "I would be pleased to participate.", emoji: "", tip: "رسمی برای پذیرش دعوت یا رویداد." },
+          friendly: { text: "Count me in! That sounds like so much fun.", emoji: "😄🎉", tip: "نشان‌دهنده ذوق و اشتیاق." },
+          direct: { text: "I'm in.", emoji: "✔️", tip: "کوتاه‌ترین پاسخ ممکن." }
+        }
+      },
+
+      // --- Compliments ---
+      {
+        fa: 'خیلی کارت درسته!',
+        aliases: ['کارت درسته', 'واقعا کارت درسته', 'دمت گرم کارت درسته'],
+        category: 'compliment',
+        pill: 'خیلی کارت درسته!',
+        outputs: {
+          casual: { text: "You're really great at what you do!", emoji: "👏", tip: "تعریف صمیمی و باورپذیر." },
+          slang: { text: "You're an absolute legend!", emoji: "👑🔥", tip: "برای تحسین زیاد بین دوستان." },
+          formal: { text: "Your professionalism and skill are truly impressive.", emoji: "", tip: "عالی برای بازخورد رسمی یا لینکدین." },
+          friendly: { text: "You're seriously amazing at this—so impressed!", emoji: "🌟😊", tip: "دلگرم‌کننده و گرم." },
+          direct: { text: "You're awesome.", emoji: "⭐", tip: "خلاصه و اثرگذار." }
+        }
+      },
+      {
+        fa: 'فوق‌العاده شده، خیلی خوشم اومد',
+        aliases: ['فوق العاده شده', 'خیلی خوب شده خوشم اومد', 'عالی شده'],
+        category: 'compliment',
+        pill: 'فوق‌العاده شده، خیلی خوشم اومد',
+        outputs: {
+          casual: { text: "This turned out amazing—I really like it!", emoji: "😍", tip: "طبیعی برای تحسین کار یا نتیجه نهایی." },
+          slang: { text: "Sheesh, this goes hard! Nailed it!", emoji: "🔥💯", tip: "خیلی رایج برای تحسین طراحی، موزیک یا ویدیو." },
+          formal: { text: "The result is exceptional; I am very pleased with it.", emoji: "", tip: "تحسین حرفه‌ای و رسمی." },
+          friendly: { text: "Oh wow, this turned out so great! I absolutely love it!", emoji: "🤩✨", tip: "گرم و پرانرژی." },
+          direct: { text: "Looks great, love it.", emoji: "❤️", tip: "سریع و واضح." }
+        }
+      },
+      {
+        fa: 'خیلی زحمت کشیدی، مرسی',
+        aliases: ['زحمت کشیدی', 'خیلی زحمت کشیدید', 'ممنون که زحمت کشیدی'],
+        category: 'compliment',
+        pill: 'خیلی زحمت کشیدی، مرسی',
+        outputs: {
+          casual: { text: "You put so much effort into this, thank you!", emoji: "🙏", tip: "زحمت طرف مقابل را به خوبی می‌بیند." },
+          slang: { text: "You went all out—huge props!", emoji: "🙌🔥", tip: "props یعنی دمت گرم بابت تلاشت." },
+          formal: { text: "Thank you for the considerable effort you invested in this.", emoji: "", tip: "مناسب ایمیل تقدیر کاری." },
+          friendly: { text: "Thank you so much for all your hard work—I really appreciate it!", emoji: "💛✨", tip: "بسیار دلنشین برای همکار یا دوست." },
+          direct: { text: "Thanks for the effort.", emoji: "🙏", tip: "خلاصه و مؤدبانه." }
+        }
+      },
+      {
+        fa: 'مرسی که هستی',
+        aliases: ['خداروشکر که هستی', 'خوشحالم که دارمت'],
+        category: 'compliment',
+        pill: 'مرسی که هستی',
+        outputs: {
+          casual: { text: "Thanks for always being there.", emoji: "💛", tip: "ساده و صمیمی." },
+          slang: { text: "Glad I got you in my corner!", emoji: "🤝❤️", tip: "حالت رفاقتی و وفادارانه." },
+          formal: { text: "I genuinely value your presence and ongoing support.", emoji: "", tip: "رسمی‌تر؛ برای همکار یا منتور." },
+          friendly: { text: "I'm so grateful to have you in my life!", emoji: "🥰✨", tip: "پراحساس و گرم." },
+          direct: { text: "Grateful for you.", emoji: "❤️", tip: "کوتاه و عمیق." }
+        }
+      },
+
+      // --- Reactions ---
+      {
+        fa: 'جدی میگی؟ باورم نمیشه!',
+        aliases: ['جدی میگی', 'باورم نمیشه', 'راست میگی', 'نه بابا جدی میگی'],
+        category: 'reaction',
+        pill: 'جدی میگی؟ باورم نمیشه!',
+        outputs: {
+          casual: { text: "Are you serious? I can't believe it!", emoji: "😲", tip: "واکنش طبیعی به خبر غیرمنتظره." },
+          slang: { text: "No way, fr? You're kidding me!", emoji: "🤯", tip: "fr مخفف for real است (جدی میگی؟)." },
+          formal: { text: "Is that true? That is quite surprising.", emoji: "", tip: "تعجب مودبانه و کنترل‌شده." },
+          friendly: { text: "Oh really?! No way, I can hardly believe that!", emoji: "😮", tip: "پرانرژی و همدلانه." },
+          direct: { text: "Seriously? No way.", emoji: "😳", tip: "سریع و واضح." }
+        }
+      },
+      {
+        fa: 'حق با توئه',
+        aliases: ['راست میگی حق با توئه', 'کاملا حق با توئه', 'درست میگی'],
+        category: 'reaction',
+        pill: 'حق با توئه',
+        outputs: {
+          casual: { text: "You're right, fair enough.", emoji: "👍", tip: "تأیید طبیعی و بدون تنش." },
+          slang: { text: "Facts, you're dead right.", emoji: "💯", tip: "Facts یعنی دقیقاً همینه که میگی." },
+          formal: { text: "You raise a valid point. I agree with you.", emoji: "", tip: "بسیار حرفه‌ای در جلسات کاری." },
+          friendly: { text: "Honestly, you're totally right about that!", emoji: "😊👍", tip: "گرم و همراه." },
+          direct: { text: "True. You're right.", emoji: "✔️", tip: "خلاصه و قاطع." }
+        }
+      },
+      {
+        fa: 'چه جالب، اصلاً نمی‌دونستم',
+        aliases: ['چه جالب نمیدونستم', 'چقدر جالب', 'جالب بود نمیدونستم'],
+        category: 'reaction',
+        pill: 'چه جالب، اصلاً نمی‌دونستم',
+        outputs: {
+          casual: { text: "That's so interesting, I had no idea!", emoji: "🤔", tip: "واکنش رایج و طبیعی به اطلاعات جدید." },
+          slang: { text: "Whoa, TIL! Wild stuff.", emoji: "👀✨", tip: "TIL مخفف Today I Learned (امروز فهمیدم)." },
+          formal: { text: "That is fascinating; I was not aware of that.", emoji: "", tip: "واکنش شیک در جلسات یا مکاتبات." },
+          friendly: { text: "Oh, how cool! I honestly didn't know that before.", emoji: "😄💡", tip: "کنجکاو و دوستانه." },
+          direct: { text: "Interesting, didn't know.", emoji: "💡", tip: "کوتاه و شفاف." }
+        }
+      },
+      {
+        fa: 'دقیقاً همینطوره!',
+        aliases: ['دقیقا', 'دقیقا همینه', 'موافقم دقیقا'],
+        category: 'reaction',
+        pill: 'دقیقاً همینطوره!',
+        outputs: {
+          casual: { text: "Exactly! That's so true.", emoji: "👌", tip: "تأیید قوی و طبیعی." },
+          slang: { text: "Spot on! Couldn't agree more.", emoji: "🎯💯", tip: "Spot on یعنی دقیقاً زدی به هدف." },
+          formal: { text: "Precisely. I completely concur.", emoji: "", tip: "تأیید رسمی و اداری." },
+          friendly: { text: "Yes, exactly! You nailed how I feel about it.", emoji: "🙌😊", tip: "حس همدلی بالا." },
+          direct: { text: "Exactly.", emoji: "🎯", tip: "یک‌کلمه‌ای و قاطع." }
+        }
+      }
+    ];
+
+    // Keyword/phrase bank for partial offline fallback when free-form text isn't in the exact dictionary
+    const TOKEN_MAP = [
+      ['سلام', 'hello'], ['درود', 'hi'], ['صبح بخیر', 'good morning'], ['شب بخیر', 'good night'],
+      ['ممنون', 'thank you'], ['مرسی', 'thanks'], ['تشکر', 'thanks'], ['سپاس', 'thank you'],
+      ['ببخشید', 'sorry'], ['شرمنده', 'sorry'], ['معذرت میخوام', 'I apologize'], ['معذرت', 'sorry'],
+      ['لطفا', 'please'], ['میشه', 'could you'], ['میتونی', 'can you'], ['میتونید', 'could you'],
+      ['فردا', 'tomorrow'], ['امروز', 'today'], ['دیروز', 'yesterday'], ['هفته بعد', 'next week'],
+      ['امشب', 'tonight'], ['الان', 'right now'], ['بعدا', 'later'], ['زود', 'soon'],
+      ['ساعت', 'at'], ['دقیقه', 'minutes'], ['روز', 'day'], ['شب', 'night'],
+      ['جلسه', 'meeting'], ['قرار', 'appointment'], ['ایمیل', 'email'], ['پیام', 'message'],
+      ['فایل', 'file'], ['پروژه', 'project'], ['گزارش', 'report'], ['کار', 'work'],
+      ['کمک', 'help'], ['سوال', 'question'], ['جواب', 'reply'], ['خبر', 'update'],
+      ['خوب', 'good'], ['عالی', 'great'], ['بد', 'bad'], ['قشنگ', 'nice'],
+      ['زیاد', 'a lot'], ['خیلی', 'very'], ['کمی', 'a little'], ['اصلا', 'at all'],
+      ['موافقم', 'I agree'], ['مخالفم', 'I disagree'], ['دوست دارم', 'I like'], ['میخوام', 'I want'],
+      ['نمیتونم', "I can't"], ['میتونم', 'I can'], ['میرم', "I'm going"], ['میام', "I'm coming"],
+      ['هستم', "I'm"], ['نیستم', "I'm not"], ['دارم', 'I have'], ['ندارم', "I don't have"],
+      ['بررسی کن', 'check'], ['ارسال', 'send'], ['بفرست', 'send'], ['بیا', 'come'],
+      ['برو', 'go'], ['بگو', 'tell'], ['ببین', 'see'], ['کن', 'do'],
+      ['خسته', 'tired'], ['خوشحال', 'happy'], ['ناراحت', 'upset'], ['عصبانی', 'angry'],
+      ['دوست', 'friend'], ['همکار', 'colleague'], ['مدیر', 'manager'], ['تیم', 'team'],
+      ['پول', 'money'], ['قیمت', 'price'], ['زمان', 'time'], ['وقت', 'time'],
+      ['شروع', 'start'], ['تموم', 'done'], ['آماده', 'ready'], ['منتظر', 'waiting'],
+      ['مهم', 'important'], ['سریع', 'fast'], ['فوری', 'urgent'], ['آسان', 'easy'],
+      ['سخت', 'hard'], ['مشکل', 'problem'], ['راه حل', 'solution'], ['ایده', 'idea'],
+      ['من', 'I'], ['تو', 'you'], ['شما', 'you'], ['ما', 'we'], ['اونا', 'they'],
+      ['این', 'this'], ['اون', 'that'], ['چه', 'what'], ['چرا', 'why'], ['کی', 'when'], ['کجا', 'where'],
+      ['چطور', 'how'], ['چند', 'how many'], ['بله', 'yes'], ['آره', 'yeah'], ['نه', 'no'],
+      ['شاید', 'maybe'], ['حتما', 'definitely'], ['فقط', 'just'], ['هم', 'also']
+    ];
+
+    // =========================================================
+    // 3. State Management
+    // =========================================================
+    const STORAGE_KEYS = {
+      theme: 'tonebridge_theme',
+      history: 'tonebridge_history',
+      settings: 'tonebridge_settings'
+    };
+
+    const state = {
+      inputText: DICTIONARY[0].fa,
+      activeStyle: 'casual',
+      viewMode: 'compare', // 'single' | 'compare'
+      includeEmoji: true,
+      activeCategory: 'all',
+      isLoading: false,
+      isListening: false,
+      voiceMode: null, // 'webspeech' | 'mediarecorder'
+      resultSource: 'offline-exact', // 'offline-exact' | 'offline-partial' | 'ai' | 'error'
+      resultMessage: '',
+      currentOutputs: null, // map of styleId -> { text, emoji, tip }
+      history: [],
+      settings: {
+        aiMode: false,
+        apiKey: '',
+        model: 'gemini-3.8-flash',
+        speechRate: 0.95
+      }
+    };
+
+    // Safe localStorage helpers
+    function storageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function storageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore quota or sandbox restrictions
+      }
+    }
+
+    // =========================================================
+    // 4. Normalization & Offline Translation Engine
+    // =========================================================
+    function normalizeFa(text) {
+      return (text || '')
+        .toString()
+        .replace(/\u200c/g, ' ') // ZWNJ to space
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/[\u064B-\u065F\u0670]/g, '') // diacritics
+        .replace(/[؟?!.,،؛:«»"'()[\]{}\-—_]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function toPersianDigits(num) {
+      const digits = '۰۱۲۳۴۵۶۷۸۹';
+      return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    function buildContextualEmoji(rawText) {
+      const n = normalizeFa(rawText);
+      if (/سلام|صبح|شب|چطور|خبر/.test(n)) return '👋';
+      if (/ممنون|مرسی|تشکر|سپاس|دستت درد|دمت گرم/.test(n)) return '🙏';
+      if (/ببخشید|شرمنده|معذرت|تقصیر/.test(n)) return '😅';
+      if (/جلسه|تقویم|فردا|ساعت|زمان|وقت|ددلاین/.test(n)) return '📅';
+      if (/فایل|گزارش|ایمیل|پروژه|کار/.test(n)) return '📎';
+      if (/عالی|خفن|فوق العاده|خوشم اومد|ایول|آفرین/.test(n)) return '🔥';
+      if (/جدی|باورم نمیشه|شوکه|پرم ریخت/.test(n)) return '🤯';
+      if (/سوال|چرا|چطور|کی |کجا/.test(n)) return '❓';
+      if (/دوست|مراقب|صمیمی|عشق/.test(n)) return '💛';
+      if (/خسته|حوصله/.test(n)) return '😴';
+      return '✨';
+    }
+
+    function findBestDictionaryMatch(input) {
+      const normInput = normalizeFa(input);
+      if (!normInput) return null;
+
+      let best = null;
+      let bestScore = 0;
+      const inputTokens = new Set(normInput.split(' ').filter(Boolean));
+
+      for (const entry of DICTIONARY) {
+        const candidates = [entry.fa, ...(entry.aliases || [])];
+        for (const cand of candidates) {
+          const normCand = normalizeFa(cand);
+          if (normInput === normCand) {
+            return { entry, exact: true, score: 1 };
+          }
+          // Substring / overlap scoring
+          const candTokens = new Set(normCand.split(' ').filter(Boolean));
+          let overlap = 0;
+          for (const t of inputTokens) {
+            if (candTokens.has(t)) overlap++;
+          }
+          const unionSize = new Set([...inputTokens, ...candTokens]).size || 1;
+          const jaccard = overlap / unionSize;
+          if (jaccard > bestScore) {
+            bestScore = jaccard;
+            best = entry;
+          }
+        }
+      }
+
+      if (best && bestScore >= 0.55) {
+        return { entry: best, exact: bestScore >= 0.85, score: bestScore };
+      }
+      return null;
+    }
+
+    function translateOffline(input) {
+      const trimmed = (input || '').trim();
+      if (!trimmed) return null;
+
+      const match = findBestDictionaryMatch(trimmed);
+      if (match) {
+        return {
+          source: match.exact ? 'offline-exact' : 'offline-similar',
+          message: match.exact
+            ? ''
+            : 'نزدیک‌ترین معادل آماده از فرهنگ داخلی نمایش داده شد. برای تبدیل دقیق‌تر این جمله می‌توانید حالت هوش مصنوعی (AI) را در تنظیمات فعال کنید.',
+          outputs: match.entry.outputs
+        };
+      }
+
+      // Partial free-form fallback using longest-phrase token matching
+      let working = normalizeFa(trimmed);
+      const foundTokens = [];
+      const sortedMap = [...TOKEN_MAP].sort((a, b) => b[0].length - a[0].length);
+      for (const [faKey, enVal] of sortedMap) {
+        const re = new RegExp(`(^|\\s)${faKey}(?=\\s|$)`, 'g');
+        if (re.test(working)) {
+          foundTokens.push(enVal);
+          working = working.replace(re, ' ');
+        }
+      }
+
+      const uniqueParts = [...new Set(foundTokens)];
+      const corePhrase = uniqueParts.length > 0
+        ? uniqueParts.join(' ')
+        : trimmed;
+      const emoji = buildContextualEmoji(trimmed);
+      const formalEmoji = /جلسه|فایل|گزارش|ایمیل/.test(trimmed) ? '📎' : '';
+
+      const isQuestion = /؟|\?|چطور|چرا|کی|کجا|میشه|میتونی|میتونید|چند/.test(trimmed);
+      const qMark = isQuestion ? '?' : '.';
+      const capCore = corePhrase.charAt(0).toUpperCase() + corePhrase.slice(1);
+
+      const outputs = uniqueParts.length > 0 ? {
+        casual: {
+          text: `${capCore}${qMark}`,
+          emoji,
+          tip: 'برآورد جزئی از کلمات کلیدی جمله است؛ قبل از ارسال نهایی بررسی کنید.'
+        },
+        slang: {
+          text: isQuestion ? `Hey, quick thing—${corePhrase}?` : `Just so you know: ${corePhrase}!`,
+          emoji: emoji === '✨' ? '💬' : emoji,
+          tip: 'ساختار محاوره‌ای روی کلمات شناسایی‌شده؛ برای اسلنگ دقیق‌تر از حالت AI استفاده کنید.'
+        },
+        formal: {
+          text: isQuestion ? `Could you please clarify: ${corePhrase}?` : `Please note regarding: ${corePhrase}.`,
+          emoji: formalEmoji,
+          tip: 'قالب رسمی بر اساس کلیدواژه‌های پیدا‌شده ساخته شده است.'
+        },
+        friendly: {
+          text: isQuestion ? `Hey there, ${corePhrase}?` : `Just wanted to share: ${corePhrase}!`,
+          emoji: emoji === '✨' ? '😊' : emoji,
+          tip: 'لحن دوستانه پیشنهادی بر اساس کلمات موجود در جمله.'
+        },
+        direct: {
+          text: `${capCore}${qMark}`,
+          emoji: emoji === '✨' ? '' : emoji,
+          tip: 'خلاصه مستقیم از کلمات کلیدی.'
+        }
+      } : {
+        casual: { text: trimmed, emoji, tip: 'این عبارت در فرهنگ آفلاین یافت نشد. لطفاً کلید Gemini API را در تنظیمات وارد کنید.' },
+        slang: { text: trimmed, emoji, tip: 'این عبارت در فرهنگ آفلاین یافت نشد. حالت AI ترجمه کاملاً آزاد ارائه می‌دهد.' },
+        formal: { text: trimmed, emoji: '', tip: 'برای جملات آزاد و تخصصی، حالت هوش مصنوعی (AI) توصیه می‌شود.' },
+        friendly: { text: trimmed, emoji, tip: 'می‌توانید از نمونه‌های آماده بالا یا حالت AI استفاده کنید.' },
+        direct: { text: trimmed, emoji: '', tip: 'عبارت ناشناخته در پایگاه آفلاین.' }
+      };
+
+      return {
+        source: 'offline-partial',
+        message: 'این جمله در فرهنگ آماده داخلی نبود؛ نتیجه بالا تطبیق جزئی (آفلاین) است. برای ترجمه کاملاً طبیعی و آزاد، روی «موتور آفلاین» در بالای صفحه بزنید و حالت هوش مصنوعی (Gemini API) را با کلید خودتان فعال کنید.',
+        outputs
+      };
+    }
+
+    // =========================================================
+    // 5. Optional Live Gemini AI API Call
+    // =========================================================
+    function buildGeminiFallbackChain(primaryModel) {
+      const first = (primaryModel || 'gemini-3.8-flash').trim();
+      return [...new Set([first, 'gemini-3.6-flash', 'gemini-3.5-flash-lite'])];
+    }
+
+    function sleepMs(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function callGeminiWithFallback(contents, contextLabel = 'ارتباط با Gemini') {
+      const apiKey = (state.settings.apiKey || '').trim();
+      if (!apiKey) {
+        throw new Error('کلید Gemini API وارد نشده است.');
+      }
+
+      const primaryModel = state.settings.model || 'gemini-3.8-flash';
+      const chain = buildGeminiFallbackChain(primaryModel);
+      const errors = [];
+
+      for (let i = 0; i < chain.length; i++) {
+        const model = chain[i];
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        // Never pass deprecated temperature or thinking_budget for Gemini 3.x models
+        let includeThinkingConfig = true;
+
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const generationConfig = {
+            responseMimeType: 'application/json'
+          };
+          if (includeThinkingConfig) {
+            generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+          }
+
+          let resp;
+          try {
+            resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents, generationConfig })
+            });
+          } catch (netErr) {
+            errors.push({ model, status: 0, message: netErr?.message || 'خطای شبکه' });
+            break;
+          }
+
+          if (resp.ok) {
+            const data = await resp.json();
+            return {
+              data,
+              usedModel: model,
+              fallbackFrom: model !== primaryModel ? primaryModel : null
+            };
+          }
+
+          const errData = await resp.json().catch(() => ({}));
+          const status = resp.status;
+          const statusText = errData?.error?.status || `HTTP ${status}`;
+          const msg = errData?.error?.message || 'پاسخ نامعتبر از سرور Gemini دریافت شد.';
+
+          // If a fallback model rejects thinkingConfig, retry immediately without it
+          if (status === 400 && includeThinkingConfig && /thinking/i.test(msg)) {
+            includeThinkingConfig = false;
+            continue;
+          }
+
+          errors.push({ model, status, statusText, message: msg });
+
+          // On temporary overload (503) or rate limit (429), wait briefly and move to next model
+          if ((status === 503 || status === 429) && i < chain.length - 1) {
+            await sleepMs(900);
+            break;
+          }
+
+          // For non-retryable errors (e.g., 400/401/403 invalid API key), stop immediately
+          if (status !== 503 && status !== 429) {
+            throw new Error(`خطا در ${contextLabel} (${status} / ${statusText}): ${msg}`);
+          }
+          break;
+        }
+      }
+
+      const last = errors[errors.length - 1] || {};
+      const triedList = chain.join(' ← ');
+      if (last.status === 503 || last.status === 429) {
+        throw new Error(`سرویس‌های Gemini موقتاً شلوغ یا محدود هستند (${last.status} / ${last.statusText || 'UNAVAILABLE'}). مدل‌های بررسی‌شده: ${triedList}. لطفاً چند ثانیه دیگر دوباره تلاش کنید.`);
+      }
+      throw new Error(`خطا در ${contextLabel}: تمام مدل‌ها (${triedList}) ناموفق بودند. آخرین خطا: ${last.message || 'نامشخص'}`);
+    }
+
+    async function translateWithGemini(input) {
+      const systemPrompt = `You are a native Persian-to-English tone translator. Convert the given Persian sentence into natural, idiomatic English across 5 distinct tones:
+1. "casual": Everyday natural English
+2. "slang": Authentic street/slang/casual texting English
+3. "formal": Polished business/formal English (keep emoji minimal or empty string)
+4. "friendly": Warm, polite, friendly English
+5. "direct": Short, concise, texting-ready English
+
+Return ONLY valid JSON matching this exact schema (no markdown fences):
+{
+  "casual": { "text": "...", "emoji": "...", "tip": "brief 1-sentence Persian nuance tip explaining when to use it" },
+  "slang": { "text": "...", "emoji": "...", "tip": "..." },
+  "formal": { "text": "...", "emoji": "", "tip": "..." },
+  "friendly": { "text": "...", "emoji": "...", "tip": "..." },
+  "direct": { "text": "...", "emoji": "...", "tip": "..." }
+}
+Rules:
+- Put English text WITHOUT emojis in "text".
+- Put 1-2 contextually matched emojis in "emoji" (empty string or 1 restrained emoji for "formal").
+- Keep "tip" concise in natural Persian.`;
+
+      const result = await callGeminiWithFallback([
+        { role: 'user', parts: [{ text: `${systemPrompt}\n\nPersian sentence:\n${input}` }] }
+      ], 'ارتباط با Gemini');
+
+      const rawText = result.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+
+      // Verify all 5 keys exist
+      for (const s of STYLES) {
+        if (!parsed[s.id] || typeof parsed[s.id].text !== 'string') {
+          throw new Error('پاسخ دریافتی از هوش مصنوعی ساختار کامل نداشت.');
+        }
+      }
+      return {
+        translations: parsed,
+        usedModel: result.usedModel,
+        fallbackFrom: result.fallbackFrom
+      };
+    }
+
+    async function transcribeAndTranslateAudioWithGemini(base64Audio, mimeType) {
+      const prompt = `Listen carefully to the Persian speech in this audio clip.
+1. Transcribe the exact spoken Persian sentence into "transcript".
+2. Convert that Persian sentence into natural, idiomatic English across 5 distinct tones:
+   - "casual": Everyday natural English
+   - "slang": Authentic street/slang/casual texting English
+   - "formal": Polished business/formal English (keep emoji minimal or empty string)
+   - "friendly": Warm, polite, friendly English
+   - "direct": Short, concise, texting-ready English
+
+Return ONLY valid JSON matching this exact schema (no markdown fences):
+{
+  "transcript": "exact spoken Persian sentence",
+  "translations": {
+    "casual": { "text": "...", "emoji": "...", "tip": "brief 1-sentence Persian nuance tip explaining when to use it" },
+    "slang": { "text": "...", "emoji": "...", "tip": "..." },
+    "formal": { "text": "...", "emoji": "", "tip": "..." },
+    "friendly": { "text": "...", "emoji": "...", "tip": "..." },
+    "direct": { "text": "...", "emoji": "...", "tip": "..." }
+  }
+}
+If no speech is heard, return {"transcript": "", "translations": null}.`;
+
+      const result = await callGeminiWithFallback([
+        {
+          role: 'user',
+          parts: [
+            { text: prompt },
+            { inlineData: { mimeType: mimeType || 'audio/webm', data: base64Audio } }
+          ]
+        }
+      ], 'پردازش صوتی Gemini');
+
+      const rawText = result.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+      const parsed = JSON.parse(cleaned);
+      if (!parsed || typeof parsed.transcript !== 'string') {
+        throw new Error('پاسخ دریافتی از هوش مصنوعی ساختار معتبری نداشت.');
+      }
+      if (parsed.transcript.trim() && parsed.translations) {
+        for (const s of STYLES) {
+          if (!parsed.translations[s.id] || typeof parsed.translations[s.id].text !== 'string') {
+            throw new Error('ترجمه‌های دریافتی از هوش مصنوعی کامل نبودند.');
+          }
+        }
+      }
+      return {
+        ...parsed,
+        usedModel: result.usedModel,
+        fallbackFrom: result.fallbackFrom
+      };
+    }
+
+    // =========================================================
+    // 5b. Persian Voice Input (Web Speech API + Gemini Audio Fallback)
+    // =========================================================
+    let recognitionInstance = null;
+    let mediaRecorderInstance = null;
+    let mediaStreamInstance = null;
+    let audioChunks = [];
+    let speechFinalBuffer = '';
+
+    function setVoiceUI(status, message = '') {
+      const btn = document.getElementById('micBtn');
+      const iconIdle = document.getElementById('micIconIdle');
+      const iconStop = document.getElementById('micIconStop');
+      const bar = document.getElementById('voiceStatusBar');
+      const dot = document.getElementById('voiceStatusDot');
+      const text = document.getElementById('voiceStatusText');
+      const stopLink = document.getElementById('voiceStopLink');
+      if (!btn || !bar) return;
+
+      if (status === 'listening') {
+        state.isListening = true;
+        btn.className = 'mic-listening absolute left-3 top-3 w-10 h-10 rounded-xl flex items-center justify-center bg-rose-600 text-white border border-rose-500 shadow-lg shadow-rose-500/30 transition-all';
+        iconIdle.classList.add('hidden');
+        iconStop.classList.remove('hidden');
+        bar.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-xs flex items-center justify-between gap-2 border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 animate-fade-in';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping shrink-0';
+        text.textContent = message || 'در حال شنیدن... برای توقف کلیک کنید';
+        stopLink.classList.remove('hidden');
+        bar.classList.remove('hidden');
+      } else if (status === 'processing') {
+        state.isListening = false;
+        btn.className = 'absolute left-3 top-3 w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-600 text-white border border-indigo-500 shadow-sm transition-all animate-pulse';
+        iconIdle.classList.remove('hidden');
+        iconStop.classList.add('hidden');
+        bar.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-xs flex items-center justify-between gap-2 border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 animate-fade-in';
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping shrink-0';
+        text.textContent = message || 'در حال تبدیل صدا به متن و ترجمه با Gemini...';
+        stopLink.classList.add('hidden');
+        bar.classList.remove('hidden');
+      } else if (status === 'error') {
+        state.isListening = false;
+        btn.className = 'absolute left-3 top-3 w-10 h-10 rounded-xl flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:border-indigo-500 dark:hover:text-indigo-300 shadow-sm transition-all';
+        iconIdle.classList.remove('hidden');
+        iconStop.classList.add('hidden');
+        bar.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-xs flex items-center justify-between gap-2 border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 animate-fade-in';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        text.textContent = message;
+        stopLink.classList.add('hidden');
+        bar.classList.remove('hidden');
+      } else {
+        state.isListening = false;
+        state.voiceMode = null;
+        btn.className = 'absolute left-3 top-3 w-10 h-10 rounded-xl flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:border-indigo-500 dark:hover:text-indigo-300 shadow-sm transition-all';
+        iconIdle.classList.remove('hidden');
+        iconStop.classList.add('hidden');
+        bar.classList.add('hidden');
+        stopLink.classList.add('hidden');
+      }
+    }
+
+    function stopMediaStream() {
+      if (mediaStreamInstance) {
+        mediaStreamInstance.getTracks().forEach(t => t.stop());
+        mediaStreamInstance = null;
+      }
+    }
+
+    function stopVoiceInput() {
+      if (state.voiceMode === 'webspeech' && recognitionInstance) {
+        try { recognitionInstance.stop(); } catch (e) {}
+      } else if (state.voiceMode === 'mediarecorder' && mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+        try { mediaRecorderInstance.stop(); } catch (e) {}
+      } else {
+        stopMediaStream();
+        setVoiceUI('idle');
+      }
+    }
+
+    function canUseMediaRecorder() {
+      try {
+        return !!(typeof navigator !== 'undefined' && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function' && typeof MediaRecorder !== 'undefined');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getSpeechRecognitionCtor() {
+      try {
+        return (typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function startMediaRecorderFallback() {
+      if (!canUseMediaRecorder()) {
+        setVoiceUI('error', 'مرورگر شما از ضبط صوت پشتیبانی نمی‌کند. لطفاً از Chrome یا Edge استفاده کنید.');
+        return;
+      }
+
+      const aiReady = state.settings.aiMode && !!(state.settings.apiKey || '').trim();
+      if (!aiReady) {
+        setVoiceUI('error', 'مرورگر شما از تشخیص گفتار آفلاین پشتیبانی نمی‌کند. برای ورودی صوتی، حالت هوش مصنوعی (Gemini API) را با کلید خودتان در تنظیمات فعال کنید.');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaStreamInstance = stream;
+        audioChunks = [];
+        let preferredMime = '';
+        try {
+          if (typeof MediaRecorder.isTypeSupported === 'function') {
+            preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+              ? 'audio/webm;codecs=opus'
+              : MediaRecorder.isTypeSupported('audio/webm')
+                ? 'audio/webm'
+                : '';
+          }
+        } catch (e) {
+          preferredMime = '';
+        }
+        mediaRecorderInstance = preferredMime
+          ? new MediaRecorder(stream, { mimeType: preferredMime })
+          : new MediaRecorder(stream);
+
+        state.voiceMode = 'mediarecorder';
+        setVoiceUI('listening', 'در حال ضبط صدا برای Gemini... برای توقف و ترجمه کلیک کنید');
+
+        mediaRecorderInstance.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+        };
+
+        mediaRecorderInstance.onerror = () => {
+          stopMediaStream();
+          setVoiceUI('error', 'ضبط صدا با خطا مواجه شد. لطفاً دسترسی میکروفون را بررسی کنید.');
+        };
+
+        mediaRecorderInstance.onstop = async () => {
+          const mime = (mediaRecorderInstance && mediaRecorderInstance.mimeType) ? mediaRecorderInstance.mimeType.split(';')[0] : 'audio/webm';
+          const blob = new Blob(audioChunks, { type: mime });
+          stopMediaStream();
+
+          if (!blob || blob.size < 400) {
+            setVoiceUI('error', 'صدایی ضبط نشد. لطفاً دوباره نزدیک‌تر به میکروفون صحبت کنید.');
+            return;
+          }
+
+          setVoiceUI('processing', 'در حال تبدیل صدا به متن و ترجمه هم‌زمان با Gemini...');
+          state.isLoading = true;
+          renderOutputs();
+
+          try {
+            const base64Audio = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                const res = String(reader.result || '');
+                const commaIdx = res.indexOf(',');
+                resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+              };
+              reader.onerror = () => reject(new Error('خواندن فایل صوتی ناموفق بود.'));
+              reader.readAsDataURL(blob);
+            });
+
+            const result = await transcribeAndTranslateAudioWithGemini(base64Audio, mime);
+            const transcript = (result.transcript || '').trim();
+            if (!transcript) {
+              setVoiceUI('error', 'گفتار واضحی تشخیص داده نشد. لطفاً دوباره امتحان کنید.');
+              state.isLoading = false;
+              renderOutputs();
+              return;
+            }
+
+            const inputEl = document.getElementById('persianInput');
+            inputEl.value = transcript;
+            state.inputText = transcript;
+            updateInputMeta();
+
+            if (result.translations) {
+              state.currentOutputs = result.translations;
+              state.resultSource = 'ai';
+              if (result.fallbackFrom) {
+                const note = `به دلیل شلوغی موقت ${result.fallbackFrom}، تبدیل صوتی از ${result.usedModel} گرفته شد.`;
+                state.resultMessage = note;
+                showSettingsApiStatus(note, 'success');
+              } else {
+                state.resultMessage = `تبدیل شده از صوت با هوش مصنوعی (${result.usedModel})`;
+                showSettingsApiStatus(`اتصال صوتی موفق با مدل ${result.usedModel}.`, 'success');
+              }
+              addToHistory(transcript, 'ai');
+              setVoiceUI('idle');
+              showToast('صدای شما تبدیل و ترجمه شد');
+            } else {
+              setVoiceUI('idle');
+              await runConversion(true);
+            }
+          } catch (err) {
+            setVoiceUI('error', err.message || 'خطا در تبدیل صوت با Gemini.');
+            showSettingsApiStatus(err.message || 'خطا در پردازش صوت.', 'error');
+            state.resultSource = 'error';
+            state.resultMessage = err.message || 'خطا در پردازش صوت.';
+          } finally {
+            state.isLoading = false;
+            renderOutputs();
+          }
+        };
+
+        mediaRecorderInstance.start();
+      } catch (err) {
+        stopMediaStream();
+        if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+          setVoiceUI('error', 'دسترسی به میکروفون رد شد. لطفاً در تنظیمات مرورگر اجازه استفاده از میکروفون را فعال کنید.');
+        } else if (err && err.name === 'NotFoundError') {
+          setVoiceUI('error', 'هیچ میکروفونی روی دستگاه شما پیدا نشد.');
+        } else {
+          setVoiceUI('error', 'امکان شروع ضبط صدا وجود نداشت. لطفاً دسترسی میکروفون را بررسی کنید.');
+        }
+      }
+    }
+
+    function startWebSpeechInput() {
+      const SpeechRec = getSpeechRecognitionCtor();
+      if (!SpeechRec) {
+        startMediaRecorderFallback();
+        return;
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'fa-IR';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        recognitionInstance = rec;
+        speechFinalBuffer = '';
+        state.voiceMode = 'webspeech';
+
+        const inputEl = document.getElementById('persianInput');
+        let gotFinal = false;
+
+        rec.onstart = () => {
+          setVoiceUI('listening', 'در حال شنیدن... برای توقف کلیک کنید');
+        };
+
+        rec.onresult = (event) => {
+          let interim = '';
+          let finalText = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const chunk = event.results[i][0]?.transcript || '';
+            if (event.results[i].isFinal) finalText += chunk;
+            else interim += chunk;
+          }
+          if (finalText) {
+            speechFinalBuffer = (speechFinalBuffer + ' ' + finalText).trim();
+            gotFinal = true;
+          }
+          const combined = (speechFinalBuffer + (interim ? ' ' + interim : '')).trim();
+          if (combined) {
+            inputEl.value = combined;
+            state.inputText = combined;
+            updateInputMeta();
+          }
+        };
+
+        rec.onerror = (event) => {
+          const code = event?.error || '';
+          if (code === 'not-allowed' || code === 'service-not-allowed') {
+            setVoiceUI('error', 'دسترسی به میکروفون رد شد. لطفاً در تنظیمات مرورگر اجازه استفاده از میکروفون را فعال کنید.');
+          } else if (code === 'no-speech') {
+            setVoiceUI('error', 'صدایی شنیده نشد. لطفاً دوباره روی میکروفون بزنید و صحبت کنید.');
+          } else if (code === 'audio-capture') {
+            setVoiceUI('error', 'میکروفونی در دسترس نیست. لطفاً اتصال میکروفون را بررسی کنید.');
+          } else if (code === 'network' && state.settings.aiMode && (state.settings.apiKey || '').trim()) {
+            setVoiceUI('processing', 'سرویس گفتار مرورگر در دسترس نبود؛ در حال سوییچ به ضبط صوتی Gemini...');
+            setTimeout(() => startMediaRecorderFallback(), 250);
+          } else if (code === 'aborted') {
+            setVoiceUI('idle');
+          } else {
+            setVoiceUI('error', `تشخیص گفتار با خطا مواجه شد (${code || 'unknown'}).`);
+          }
+        };
+
+        rec.onend = () => {
+          const finalText = (inputEl.value || '').trim();
+          const wasError = document.getElementById('voiceStatusBar').className.includes('amber');
+          if (!wasError && state.voiceMode === 'webspeech') {
+            setVoiceUI('idle');
+          }
+          if (gotFinal && finalText) {
+            runConversion(true);
+            showToast('گفتار دریافت و ترجمه شد');
+          }
+        };
+
+        rec.start();
+      } catch (e) {
+        if (state.settings.aiMode && (state.settings.apiKey || '').trim()) {
+          startMediaRecorderFallback();
+        } else {
+          setVoiceUI('error', 'شروع تشخیص گفتار مرورگر ناموفق بود. لطفاً دوباره تلاش کنید.');
+        }
+      }
+    }
+
+    function toggleVoiceInput() {
+      if (state.isListening) {
+        stopVoiceInput();
+      } else {
+        startWebSpeechInput();
+      }
+    }
+
+    // =========================================================
+    // 6. UI Helper Functions (Toast, Copy, Speech)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg, icon = '✓') {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.innerHTML = `<span class="text-emerald-400 dark:text-emerald-600 font-bold">${icon}</span><span>${escapeHtml(msg)}</span>`;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDisplayOutput(item) {
+      if (!item) return '';
+      const base = (item.text || '').trim();
+      if (!state.includeEmoji || !item.emoji) return base;
+      const cleanEmoji = item.emoji.trim();
+      if (!cleanEmoji) return base;
+      return `${base} ${cleanEmoji}`;
+    }
+
+    function copyText(text) {
+      if (!text) return;
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('در کلیپ‌بورد کپی شد'))
+            .catch(() => fallbackCopy(text));
+          return;
+        }
+      } catch (e) {
+        // Fall through to execCommand fallback
+      }
+      fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('در کلیپ‌بورد کپی شد');
+      } catch (e) {
+        showToast('امکان کپی خودکار نبود', '!');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function speakEnglish(text) {
+      try {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
+          showToast('مرورگر شما از پخش صوتی پشتیبانی نمی‌کند', '!');
+          return;
+        }
+      } catch (e) {
+        showToast('مرورگر شما از پخش صوتی پشتیبانی نمی‌کند', '!');
+        return;
+      }
+      // Strip emojis before speaking so speech engine reads cleanly
+      const clean = (text || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+        .trim();
+      if (!clean) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-US';
+        utter.rate = Number(state.settings.speechRate) || 0.95;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en[-_]US/i.test(v.lang) && /natural|google|samantha|aria|jenny/i.test(v.name))
+          || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) utter.voice = preferred;
+        window.speechSynthesis.speak(utter);
+        showToast('در حال پخش تلفظ انگلیسی...', '♪');
+      } catch (e) {
+        showToast('پخش صوتی با خطا مواجه شد', '!');
+      }
+    }
+
+    // =========================================================
+    // 7. History Management
+    // =========================================================
+    function addToHistory(text, source) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      state.history = state.history.filter(h => h.text !== clean);
+      state.history.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        text: clean,
+        source: source || 'offline',
+        timestamp: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+      });
+      if (state.history.length > 25) state.history = state.history.slice(0, 25);
+      storageSet(STORAGE_KEYS.history, state.history);
+      renderHistoryBadge();
+      renderHistoryList();
+    }
+
+    function renderHistoryBadge() {
+      const badge = document.getElementById('historyBadge');
+      if (state.history.length > 0) {
+        badge.textContent = toPersianDigits(state.history.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyList');
+      if (state.history.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
+            <svg class="w-10 h-10 mb-2 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            <p class="text-xs">هنوز موردی در تاریخچه ذخیره نشده است.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.history.map(item => `
+        <div class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-indigo-400 dark:hover:border-indigo-500 p-3 transition-all cursor-pointer" data-history-id="${item.id}">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs sm:text-sm font-medium line-clamp-2 flex-1">${escapeHtml(item.text)}</p>
+            <button type="button" class="delete-history-btn opacity-0 group-hover:opacity-100 p-1 rounded-md text-slate-400 hover:text-rose-500 transition-all" data-delete-id="${item.id}" title="حذف">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+            <span class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              ${item.source === 'ai' ? 'هوش مصنوعی' : 'موتور آفلاین'}
+            </span>
+            <span>${escapeHtml(item.timestamp || '')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-history-id]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.delete-history-btn')) return;
+          const id = el.dataset.historyId;
+          const found = state.history.find(h => h.id === id);
+          if (found) {
+            state.inputText = found.text;
+            const inputEl = document.getElementById('persianInput');
+            inputEl.value = found.text;
+            updateInputMeta();
+            closeAllDrawers();
+            runConversion(true);
+          }
+        });
+      });
+
+      container.querySelectorAll('.delete-history-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.deleteId;
+          state.history = state.history.filter(h => h.id !== id);
+          storageSet(STORAGE_KEYS.history, state.history);
+          renderHistoryBadge();
+          renderHistoryList();
+        });
+      });
+    }
+
+    // =========================================================
+    // 8. Rendering Views
+    // =========================================================
+    function renderCategoryFilters() {
+      const row = document.getElementById('categoryFilterRow');
+      row.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat.id;
+        return `<button type="button" data-cat="${cat.id}" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
+          active
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+        }">${cat.label}</button>`;
+      }).join('');
+
+      row.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderExamplePills();
+        });
+      });
+    }
+
+    function renderExamplePills() {
+      const container = document.getElementById('examplePills');
+      const items = state.activeCategory === 'all'
+        ? DICTIONARY.filter((_, idx) => idx % 3 === 0 || idx < 6).slice(0, 10)
+        : DICTIONARY.filter(d => d.category === state.activeCategory);
+
+      container.innerHTML = items.map(item => `
+        <button type="button" data-pill-text="${escapeHtml(item.fa)}" class="px-3 py-1.5 rounded-full text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-all shadow-xs active:scale-[0.98]">
+          ${escapeHtml(item.pill)}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('[data-pill-text]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.pillText;
+          state.inputText = text;
+          document.getElementById('persianInput').value = text;
+          updateInputMeta();
+          runConversion(true);
+        });
+      });
+    }
+
+    function renderStyleTabs() {
+      const container = document.getElementById('styleTabs');
+      container.innerHTML = STYLES.map(s => {
+        const isActive = state.viewMode === 'single' && state.activeStyle === s.id;
+        return `
+          <button type="button" data-style-id="${s.id}" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
+            isActive
+              ? `bg-white dark:bg-slate-800 shadow-sm ${s.ringClass} ring-2 text-slate-900 dark:text-white`
+              : 'bg-white/60 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+          }">
+            <span class="w-2 h-2 rounded-full ${s.dotClass}"></span>
+            <span>${s.fa}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-style-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeStyle = btn.dataset.styleId;
+          state.viewMode = 'single';
+          renderStyleTabs();
+          renderViewSwitcher();
+          renderOutputs();
+        });
+      });
+    }
+
+    function renderViewSwitcher() {
+      const singleBtn = document.getElementById('viewSingleBtn');
+      const compareBtn = document.getElementById('viewCompareBtn');
+      const activeCls = 'bg-indigo-600 text-white shadow-sm';
+      const inactiveCls = 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+      if (state.viewMode === 'single') {
+        singleBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${activeCls}`;
+        compareBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${inactiveCls}`;
+      } else {
+        compareBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${activeCls}`;
+        singleBtn.className = `px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${inactiveCls}`;
+      }
+    }
+
+    function renderEngineStatus() {
+      const dot = document.getElementById('engineDot');
+      const label = document.getElementById('engineLabel');
+      const aiActive = state.settings.aiMode && !!(state.settings.apiKey || '').trim();
+      if (aiActive) {
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-pulse';
+        label.textContent = 'هوش مصنوعی فعال';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = 'موتور آفلاین';
+      }
+    }
+
+    function showSettingsApiStatus(message, type = 'error') {
+      const box = document.getElementById('settingsApiStatus');
+      if (!box) return;
+      if (!message) {
+        box.classList.add('hidden');
+        box.textContent = '';
+        return;
+      }
+      if (type === 'success') {
+        box.className = 'rounded-xl px-3 py-2 text-[11px] leading-relaxed border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300';
+      } else {
+        box.className = 'rounded-xl px-3 py-2 text-[11px] leading-relaxed border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+      }
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function renderStatusBanner() {
+      const banner = document.getElementById('statusBanner');
+      if (state.isLoading) {
+        banner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center gap-2.5 border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300';
+        banner.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span><span>در حال تبدیل با هوش مصنوعی Gemini...</span>`;
+        banner.classList.remove('hidden');
+        return;
+      }
+      if (!state.resultMessage) {
+        banner.classList.add('hidden');
+        return;
+      }
+      if (state.resultSource === 'ai') {
+        banner.className = 'rounded-xl px-4 py-2.5 text-xs flex items-center gap-2 border border-indigo-200 dark:border-indigo-900/50 bg-indigo-50/70 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300';
+      } else if (state.resultSource === 'error') {
+        banner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5 border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+      } else {
+        banner.className = 'rounded-xl px-4 py-3 text-xs sm:text-sm flex items-start gap-2.5 border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300';
+      }
+      banner.innerHTML = `
+        <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span class="leading-relaxed">${escapeHtml(state.resultMessage)}</span>`;
+      banner.classList.remove('hidden');
+    }
+
+    function createOutputCardHtml(style, item, isHero = false) {
+      const displayText = formatDisplayOutput(item);
+      const tip = item?.tip || style.defaultTip;
+      const sourceLabel = state.resultSource === 'ai'
+        ? 'Gemini AI'
+        : state.resultSource === 'offline-partial'
+          ? 'تطبیق جزئی'
+          : 'فوری آفلاین';
+
+      return `
+        <article class="animate-fade-in rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between ${isHero ? 'p-6 sm:p-8' : 'p-4 sm:p-5'}">
+          <div>
+            <!-- Header -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${style.badgeClass} shrink-0">${style.fa}</span>
+                <span class="text-[11px] text-slate-400 font-en-text truncate">${style.en}</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">${sourceLabel}</span>
+            </div>
+
+            <!-- English Output -->
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/80 ${isHero ? 'p-5 sm:p-6 mb-5' : 'p-4 mb-4'}">
+              <p class="font-en-text text-slate-900 dark:text-slate-50 font-semibold leading-relaxed ${isHero ? 'text-xl sm:text-3xl' : 'text-base sm:text-lg'} select-all">${escapeHtml(displayText)}</p>
+            </div>
+
+            <!-- Persian Tip -->
+            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed flex items-start gap-2 mb-4">
+              <svg class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+              <span>${escapeHtml(tip)}</span>
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <button type="button" class="listen-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/70 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all" data-speak="${escapeHtml(item?.text || '')}" title="پخش تلفظ انگلیسی">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>تلفظ</span>
+            </button>
+            <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-sm" data-copy="${escapeHtml(displayText)}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>کپی</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderOutputs() {
+      const container = document.getElementById('outputContainer');
+      renderStatusBanner();
+
+      if (state.isLoading) {
+        const count = state.viewMode === 'single' ? 1 : 5;
+        container.innerHTML = `<div class="grid ${state.viewMode === 'single' ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'} gap-4">`
+          + Array.from({ length: count }).map(() => `
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 space-y-4">
+              <div class="h-6 w-28 rounded-lg shimmer"></div>
+              <div class="h-16 w-full rounded-xl shimmer"></div>
+              <div class="h-4 w-3/4 rounded shimmer"></div>
+              <div class="flex justify-end gap-2 pt-2">
+                <div class="h-8 w-16 rounded-xl shimmer"></div>
+                <div class="h-8 w-16 rounded-xl shimmer"></div>
+              </div>
+            </div>
+          `).join('')
+          + `</div>`;
+        return;
+      }
+
+      if (!state.currentOutputs) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-slate-400">
+            <p class="text-sm font-medium mb-1">یک جمله فارسی بنویسید یا روی یکی از نمونه‌های آماده بالا کلیک کنید.</p>
+            <p class="text-xs opacity-80">تمام ۵ لحن انگلیسی به صورت فوری نمایش داده می‌شوند.</p>
+          </div>`;
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const style = STYLES.find(s => s.id === state.activeStyle) || STYLES[0];
+        container.innerHTML = createOutputCardHtml(style, state.currentOutputs[style.id], true);
+      } else {
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">`
+          + STYLES.map(s => createOutputCardHtml(s, state.currentOutputs[s.id], false)).join('')
+          + `</div>`;
+      }
+
+      // Attach listeners
+      container.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy));
+      });
+      container.querySelectorAll('.listen-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speak));
+      });
+    }
+
+    function updateInputMeta() {
+      const val = document.getElementById('persianInput').value;
+      document.getElementById('charCount').textContent = `${toPersianDigits(val.length)} نویسه`;
+      const clearBtn = document.getElementById('clearInputBtn');
+      if (val.trim().length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 9. Main Conversion Flow
+    // =========================================================
+    async function runConversion(saveToHistory = false) {
+      const text = (document.getElementById('persianInput').value || '').trim();
+      state.inputText = text;
+      if (!text) {
+        state.currentOutputs = null;
+        state.resultMessage = '';
+        renderOutputs();
+        return;
+      }
+
+      const useAI = state.settings.aiMode && !!(state.settings.apiKey || '').trim();
+
+      if (useAI) {
+        state.isLoading = true;
+        renderOutputs();
+        const btnText = document.getElementById('convertBtnText');
+        btnText.textContent = 'در حال تبدیل...';
+        try {
+          const aiRes = await translateWithGemini(text);
+          state.currentOutputs = aiRes.translations;
+          state.resultSource = 'ai';
+          if (aiRes.fallbackFrom) {
+            const note = `به دلیل شلوغی موقت ${aiRes.fallbackFrom}، پاسخ از ${aiRes.usedModel} گرفته شد.`;
+            state.resultMessage = note;
+            showSettingsApiStatus(note, 'success');
+          } else {
+            state.resultMessage = `تبدیل شده با هوش مصنوعی (${aiRes.usedModel})`;
+            showSettingsApiStatus(`اتصال موفق با مدل ${aiRes.usedModel}.`, 'success');
+          }
+          if (saveToHistory) addToHistory(text, 'ai');
+        } catch (err) {
+          const fallback = translateOffline(text);
+          state.currentOutputs = fallback.outputs;
+          state.resultSource = 'error';
+          state.resultMessage = `${err.message} — نتیجه آفلاین به عنوان جایگزین نمایش داده شد.`;
+          showSettingsApiStatus(err.message, 'error');
+          if (saveToHistory) addToHistory(text, 'offline');
+        } finally {
+          state.isLoading = false;
+          btnText.textContent = 'تبدیل به انگلیسی';
+          renderOutputs();
+        }
+      } else {
+        const res = translateOffline(text);
+        state.currentOutputs = res.outputs;
+        state.resultSource = res.source;
+        state.resultMessage = res.message;
+        if (saveToHistory) addToHistory(text, 'offline');
+        renderOutputs();
+      }
+    }
+
+    // =========================================================
+    // 10. Drawers & Modals Control
+    // =========================================================
+    const backdrop = document.getElementById('drawerBackdrop');
+    const historyDrawer = document.getElementById('historyDrawer');
+    const settingsDrawer = document.getElementById('settingsDrawer');
+
+    function openDrawer(drawer) {
+      historyDrawer.classList.add('-translate-x-full');
+      settingsDrawer.classList.add('-translate-x-full');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeAllDrawers() {
+      historyDrawer.classList.add('-translate-x-full');
+      settingsDrawer.classList.add('-translate-x-full');
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => backdrop.classList.add('hidden'), 200);
+      // Reset clear confirm
+      document.getElementById('clearConfirmWrap').classList.add('hidden');
+      document.getElementById('clearHistoryBtn').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 11. Initialization & Event Wiring
+    // =========================================================
+    function init() {
+      // Theme
+      const savedTheme = storageGet(STORAGE_KEYS.theme, 'dark');
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+
+      // History
+      const savedHistory = storageGet(STORAGE_KEYS.history, []);
+      state.history = Array.isArray(savedHistory) ? savedHistory : [];
+
+      // Settings
+      const savedSettings = storageGet(STORAGE_KEYS.settings, null);
+      if (savedSettings && typeof savedSettings === 'object') {
+        state.settings = { ...state.settings, ...savedSettings };
+      }
+      const allowedModels = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+      if (!allowedModels.includes(state.settings.model)) {
+        state.settings.model = 'gemini-3.8-flash';
+        storageSet(STORAGE_KEYS.settings, state.settings);
+      }
+      document.getElementById('aiModeToggle').checked = !!state.settings.aiMode;
+      document.getElementById('apiKeyInput').value = state.settings.apiKey || '';
+      document.getElementById('modelSelect').value = state.settings.model || 'gemini-3.8-flash';
+      document.getElementById('speechRateInput').value = state.settings.speechRate || 0.95;
+      document.getElementById('speechRateValue').textContent = `${state.settings.speechRate || 0.95}x`;
+
+      // Initial input
+      const inputEl = document.getElementById('persianInput');
+      inputEl.value = state.inputText;
+      updateInputMeta();
+
+      // Render UI parts
+      renderEngineStatus();
+      renderCategoryFilters();
+      renderExamplePills();
+      renderStyleTabs();
+      renderViewSwitcher();
+      renderHistoryBadge();
+      renderHistoryList();
+
+      // Initial instant offline conversion
+      const initialRes = translateOffline(state.inputText);
+      if (initialRes) {
+        state.currentOutputs = initialRes.outputs;
+        state.resultSource = initialRes.source;
+        state.resultMessage = initialRes.message;
+      }
+      renderOutputs();
+
+      // Events
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        storageSet(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      });
+
+      document.getElementById('emojiToggle').addEventListener('change', (e) => {
+        state.includeEmoji = e.target.checked;
+        renderOutputs();
+      });
+
+      document.getElementById('viewSingleBtn').addEventListener('click', () => {
+        state.viewMode = 'single';
+        renderStyleTabs();
+        renderViewSwitcher();
+        renderOutputs();
+      });
+
+      document.getElementById('viewCompareBtn').addEventListener('click', () => {
+        state.viewMode = 'compare';
+        renderStyleTabs();
+        renderViewSwitcher();
+        renderOutputs();
+      });
+
+      document.getElementById('clearInputBtn').addEventListener('click', () => {
+        inputEl.value = '';
+        state.inputText = '';
+        state.currentOutputs = null;
+        state.resultMessage = '';
+        updateInputMeta();
+        renderOutputs();
+        inputEl.focus();
+      });
+
+      let debounceTimer = null;
+      inputEl.addEventListener('input', () => {
+        updateInputMeta();
+        // Instant live conversion when in offline mode
+        if (!(state.settings.aiMode && state.settings.apiKey)) {
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => runConversion(false), 120);
+        }
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runConversion(true);
+        }
+      });
+
+      document.getElementById('convertBtn').addEventListener('click', () => {
+        runConversion(true);
+      });
+
+      document.getElementById('micBtn').addEventListener('click', () => {
+        toggleVoiceInput();
+      });
+
+      document.getElementById('voiceStopLink').addEventListener('click', () => {
+        stopVoiceInput();
+      });
+
+      // Drawers
+      document.getElementById('openHistoryBtn').addEventListener('click', () => openDrawer(historyDrawer));
+      document.getElementById('closeHistoryBtn').addEventListener('click', closeAllDrawers);
+      document.getElementById('openSettingsBtn').addEventListener('click', () => openDrawer(settingsDrawer));
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeAllDrawers);
+      backdrop.addEventListener('click', closeAllDrawers);
+
+      // History clear (inline confirm)
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        if (state.history.length === 0) return;
+        document.getElementById('clearHistoryBtn').classList.add('hidden');
+        document.getElementById('clearConfirmWrap').classList.remove('hidden');
+      });
+      document.getElementById('cancelClearHistoryBtn').addEventListener('click', () => {
+        document.getElementById('clearConfirmWrap').classList.add('hidden');
+        document.getElementById('clearHistoryBtn').classList.remove('hidden');
+      });
+      document.getElementById('confirmClearHistoryBtn').addEventListener('click', () => {
+        state.history = [];
+        storageSet(STORAGE_KEYS.history, []);
+        renderHistoryBadge();
+        renderHistoryList();
+        document.getElementById('clearConfirmWrap').classList.add('hidden');
+        document.getElementById('clearHistoryBtn').classList.remove('hidden');
+        showToast('تاریخچه پاک شد');
+      });
+
+      // Settings events
+      document.getElementById('toggleKeyVisibility').addEventListener('click', () => {
+        const keyInput = document.getElementById('apiKeyInput');
+        keyInput.type = keyInput.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('speechRateInput').addEventListener('input', (e) => {
+        document.getElementById('speechRateValue').textContent = `${e.target.value}x`;
+      });
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const aiMode = document.getElementById('aiModeToggle').checked;
+        const apiKey = document.getElementById('apiKeyInput').value.trim();
+        const model = document.getElementById('modelSelect').value;
+        const speechRate = parseFloat(document.getElementById('speechRateInput').value) || 0.95;
+
+        state.settings = { aiMode, apiKey, model, speechRate };
+        storageSet(STORAGE_KEYS.settings, state.settings);
+        renderEngineStatus();
+        closeAllDrawers();
+        showToast(aiMode && apiKey ? 'حالت هوش مصنوعی فعال شد' : 'تنظیمات ذخیره شد');
+      });
+      document.getElementById('removeApiKeyBtn').addEventListener('click', () => {
+        state.settings.apiKey = '';
+        state.settings.aiMode = false;
+        document.getElementById('apiKeyInput').value = '';
+        document.getElementById('aiModeToggle').checked = false;
+        storageSet(STORAGE_KEYS.settings, state.settings);
+        renderEngineStatus();
+        showSettingsApiStatus('');
+        showToast('کلید API حذف شد');
+      });
+
+      // Keyboard Escape closes drawers
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllDrawers();
+      });
+    }
+
+    function safeInit() {
+      try {
+        init();
+      } catch (err) {
+        console.error('ToneBridge init error:', err);
+        const out = document.getElementById('outputContainer');
+        if (out) {
+          out.innerHTML = `<div class="rounded-2xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 p-5 text-sm text-rose-700 dark:text-rose-200">خطا در بارگذاری اولیه برنامه: ${escapeHtml(err && err.message ? err.message : String(err))}</div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', safeInit);
+    } else {
+      safeInit();
+    }
+    </script>
+
+  <script>
+    // Safe Service Worker registration (HTTPS / localhost only; silently skipped on file://)
+    try {
+      if (
+        typeof navigator !== 'undefined' &&
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', function () {
+          try {
+            navigator.serviceWorker.register('./sw.js').catch(function () {});
+          } catch (e) {}
+        });
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
